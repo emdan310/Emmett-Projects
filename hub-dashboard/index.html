@@ -59,6 +59,13 @@
 .hx-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--mute); }
 .hx-form input { font: inherit; font-size: 15px; height: 38px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--color-bg); color: var(--color-fg); min-width: 0; box-sizing: border-box; }
 .hx-btn { height: 38px; padding: 0 16px; border-radius: 10px; border: 0; background: var(--color-fg); color: var(--color-bg); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.hx-embed { min-height: 44px; }
+.hx-open { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 10px; background: var(--color-fg); color: var(--color-bg) !important; font-size: 14px; font-weight: 500; }
+.hx-small { font-size: 13px; font-weight: 400; color: var(--mute); }
+.hx-ct { display: flex; justify-content: space-between; align-items: baseline; }
+.hx-tk { font-size: 11px; font-weight: 700; letter-spacing: .02em; }
+.hx-chg { font-size: 14px; margin-top: 2px; }
+.hx-chg.up { color: var(--color-ok); } .hx-chg.down { color: var(--color-bad); }
 .hx-warn { margin: 0; font-size: 13px; color: var(--color-bad); }
 </style>
 
@@ -72,25 +79,19 @@
         <h2 class="hx-ct">Coming up</h2>
         <ul class="hx-rows" data-draw="cal" data-source="cal_upcoming"></ul>
       </div>
+      <div class="hx-card" id="market" data-embeddable>
+        <h2 class="hx-ct">Markets <small class="hx-small" data-draw="mktstate" data-source="market">—</small></h2>
+        <ul class="hx-rows" data-draw="market" data-source="market"></ul>
+      </div>
       <div class="hx-card" id="news" data-embeddable>
         <h2 class="hx-ct">News</h2>
         <ul class="hx-rows" data-draw="news" data-source="news"></ul>
       </div>
     </div>
     <div class="hx-col">
-      <div class="hx-card" id="contacts" data-embeddable>
+      <div class="hx-card" id="contacts">
         <h2 class="hx-ct">Contacts</h2>
-        <ul class="hx-rows" data-draw="contacts-all" data-source="contacts"></ul>
-        <details class="hx-add"><summary>Add a person</summary>
-          <form class="hx-form" id="contact-form">
-            <label>Name<input name="cname" required></label>
-            <label>Where from<input name="corg"></label>
-            <label>Last touch<input name="ctouch" type="date" min="2020-01-01" max="2030-12-31"></label>
-            <label>Next step<input name="cnext"></label>
-            <button class="hx-btn" type="submit">Add</button>
-          </form>
-          <p class="hx-warn" id="contact-unsaved" hidden>That wasn't saved.</p>
-        </details>
+        <div id="people-embed" class="hx-embed" title="People tracker"><a class="hx-open" href="https://claude.ai/artifact/RHXSDK9g4ugTCjGewD8MU5" target="_blank" rel="noopener">Open your People tracker ↗</a></div>
       </div>
       <div class="hx-card" id="personal-projects" data-embeddable>
         <h2 class="hx-ct">My projects</h2>
@@ -171,6 +172,11 @@ dash.loader('cal_upcoming', { description: 'One row per event: day, time, title,
 }});
 dash.loader('news', { description: 'The file\'s rows and note.', fn: ({ answer }) => ({ data: answer.rows, columns: ['topic', 'headline', 'source', 'url'], meta: answer.meta }) });
 
+dash.loader('market', { description: 'One row per symbol from the batch of quotes.', fn: ({ answer }) => {
+  const res = (answer && answer.data && answer.data.results) || [];
+  if (!res.length) throw new Error((answer && answer.error) || 'No quotes came back');
+  return { columns: ['symbol', 'name', 'price', 'change', 'percent_change', 'is_open'], rows: res.map((r) => { const q = (r.response && r.response.data) || {}; return { symbol: q.symbol || '', name: q.name || '', price: Number(q.close), change: Number(q.change), percent_change: Number(q.percent_change), is_open: !!q.is_market_open }; }).filter((r) => r.symbol) };
+}});
 dash.calc('cash_total', { inputs: ['canyon_balances'], title: 'Canyon cash, all accounts', description: 'Sum of every account balance.', fn: (balances) => d3.sum(balances, (r) => r.balance) });
 dash.calc('owed_total', { inputs: ['canyon_owed'], title: 'Owed by stores', description: 'Sum of unpaid amounts stores owe.', fn: (owed) => d3.sum(owed, (r) => r.amount) });
 dash.calc('sales_month', { inputs: ['canyon_sales_monthly'], title: 'Sales this month', description: 'This month\'s sales, all channels.', fn: (sales) => { const last = d3.max(sales, (r) => r.month); return d3.sum(sales.filter((r) => r.month === last), (r) => r.net_sales); } });
@@ -292,10 +298,18 @@ const projRows = (rows) => rows.map((r) => { const u = safeUrl(r.url); return ro
 const sorted = (d, org) => d.data.filter((r) => r.org === org).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 dash.draw('projorg', (el) => { const d = dash.data('projects'); if (d.status !== 'ok') { el.replaceChildren(node('li', 'hx-meta', stateText(d, 'Projects'))); return; } el.replaceChildren(...projRows(sorted(d, el.dataset.org))); });
 
-const byTouch = (rows) => rows.slice().sort((a, b) => String(b.last_touch || '').localeCompare(String(a.last_touch || '')));
-const personRow = (r) => { const ini = (r.name || '?').split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase(); return rowEl(node('div', 'hx-ico teal', ini), mark(node('div', 'hx-name', r.name), 'contacts', 'name', 'id=' + encodeURIComponent(r.id)), [r.org, r.next ? 'next: ' + r.next : ''].filter(Boolean).join(' · '), node('span', 'hx-amt hx-meta', r.last_touch ? d3.utcFormat('%b %-d')(parseDay(r.last_touch)) : ''), null); };
-dash.draw('contacts-all', (el) => { const d = dash.data('contacts'); if (d.status !== 'ok') { el.replaceChildren(node('li', 'hx-meta', stateText(d, 'Contacts'))); return; } if (!d.data.length) { empty(el, 'No one yet. Add your first person below.'); return; } el.replaceChildren(...byTouch(d.data).map(personRow)); });
 
+const LABEL = { SPY: 'S&P 500', QQQ: 'Nasdaq 100', DIA: 'Dow', CRWV: 'CoreWeave', IRDM: 'Iridium', 'BTC/USD': 'Bitcoin' };
+dash.draw('mktstate', (el) => { const d = dash.data('market'); const stock = d.status === 'ok' ? d.data.find((r) => r.symbol === 'SPY') : null; el.textContent = stock ? (stock.is_open ? 'market open' : 'market closed') : ''; });
+dash.draw('market', (el) => {
+  const d = dash.data('market'); if (d.status !== 'ok') { el.replaceChildren(node('li', 'hx-meta', stateText(d, 'Markets'))); return; }
+  el.replaceChildren(...d.data.map((r) => {
+    const w = 'symbol=' + encodeURIComponent(r.symbol); const up = r.percent_change >= 0;
+    const amt = node('div', 'hx-amt'); amt.append(mark(node('div', null, r.price >= 1000 ? d3.format(',.0f')(r.price) : d3.format(',.2f')(r.price)), 'market', 'price', w));
+    const ch = mark(node('div', 'hx-chg ' + (up ? 'up' : 'down'), (up ? '+' : '') + d3.format('.2f')(r.percent_change) + '%'), 'market', 'percent_change', w); amt.append(ch);
+    return rowEl(node('div', 'hx-ico gray hx-tk', r.symbol.replace('/USD', '')), mark(node('div', 'hx-name', LABEL[r.symbol] || r.name), 'market', 'symbol', w), r.symbol + (r.symbol in LABEL && LABEL[r.symbol] !== r.name ? ' · ' + r.name : ''), amt, null);
+  }));
+});
 dash.draw('owedrows', (el) => {
   const d = dash.data('canyon_owed'); if (d.status !== 'ok') { el.replaceChildren(node('li', 'hx-meta', stateText(d, 'Dues'))); return; }
   if (!d.data.length) { empty(el, 'No store owes us right now.'); return; }
@@ -304,13 +318,9 @@ dash.draw('owedrows', (el) => {
 </script>
 
 <script>
-document.querySelectorAll('#contact-form').forEach((f) => f.addEventListener('submit', async (ev) => {
-  ev.preventDefault(); const v = (n) => (f.elements[n].value || '').trim();
-  const t = f.elements.ctouch; const touch = (t.value && t.validity.valid) ? t.value : '';
-  if (!v('cname')) return;
-  let ok = true;
-  try { const db = await claude.use('db'); await db.collection('data/hub/contacts').add({ name: v('cname'), org: v('corg'), last_touch: touch, next: v('cnext'), added: new Date().toISOString() }); } catch (e) { ok = false; }
-  document.querySelectorAll('#contact-unsaved').forEach((p) => { p.hidden = ok; });
-  if (ok) ['cname', 'corg', 'ctouch', 'cnext'].forEach((n) => { f.elements[n].value = ''; });
-}));
+</script>
+<script>
+document.querySelectorAll('#people-embed').forEach((el) => {
+  claude.use('embed').then((embed) => embed && embed.render && embed.render(el, { server: 'Artifacts', tool: 'render_artifact', input: { slug: 'https://claude.ai/artifact/RHXSDK9g4ugTCjGewD8MU5' }, theme: 'light' })).catch(() => {});
+});
 </script>
