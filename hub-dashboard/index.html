@@ -18,7 +18,7 @@
 #projects { grid-template-columns: repeat(5, minmax(0, 1fr)); } #projects > .t { grid-column: auto; }
 @media (max-width: 980px) { #projects { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) { #projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .s3, .s4, .s5, .s6, .s7, .s8 { grid-column: span 12; } .hb-hello { font-size: 28px; } .hb-search { width: 100%; } }
+@media (max-width: 640px) { .hb-tools { width: 100%; } .hb-tools .hb-search { flex: 1; width: auto; } .s3, .s4, .s5, .s6, .s7, .s8 { grid-column: span 12; } .hb-hello { font-size: 28px; } .hb-search { width: 100%; } }
 .w { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
 .w-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; }
 .w-k { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
@@ -28,25 +28,33 @@
 .k-news { color: #B06A00; } .k-news i { background: #E5A93B; }
 .k-fin { color: #1F8A4C; } .k-fin i { background: #1F9D55; }
 /* personal finances */
-.fin { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 8px 28px; align-items: start; }
-.fin-big { font-family: var(--g); font-weight: 700; font-size: 52px; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.fin { display: flex; flex-direction: column; gap: 14px; }
+.fin-big { font-family: var(--g); font-weight: 700; font-size: 38px; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .fin-cap { font-size: 14px; color: var(--mute); margin-top: 6px; }
 .fin-pill { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, #1F9D55 12%, transparent); color: #17723F; }
-.fin-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+.fin-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
 .fin-stat { padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--fg) 3.5%, transparent); }
 .fin-stat span { display: block; font-size: 12px; color: var(--mute); }
-.fin-stat b { display: block; font-family: var(--g); font-size: 20px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.fin-stat b { display: block; font-family: var(--g); font-size: 18px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; margin-top: 2px; }
 .fin-stat b.neg { color: #C0392B; }
 .fin-acc { list-style: none; margin: 0; padding: 0; }
 .fin-acc li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 .fin-acc li:first-child { border-top: 0; padding-top: 2px; }
-.fin-acc b { display: block; font-size: 15px; font-weight: 500; } .fin-acc small { font-size: 13px; color: var(--mute); }
-.fin-acc .v { font-size: 15px; white-space: nowrap; }
+.fin-acc li { padding: 8px 0; } .fin-acc b { font-size: 14px; font-weight: 500; } .fin-acc small { font-size: 13px; color: var(--mute); margin-left: 6px; }
+.fin-acc .v { font-size: 14px; white-space: nowrap; }
 .fin-bar { display: flex; height: 8px; border-radius: 6px; overflow: hidden; gap: 2px; margin-top: 14px; }
 .fin-leg { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 12px; color: var(--mute); }
 .fin-leg i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
 @media (max-width: 640px) { .nw a, .nw div.nw-i { grid-template-columns: minmax(0, 1fr); gap: 6px; } .nw-tag { grid-row: auto; } .nw-s { grid-column: 1; } }
-@media (max-width: 760px) { .fin { grid-template-columns: minmax(0, 1fr); } .fin-big { font-size: 42px; } }
+.hb-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.hb-eye { height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.hb-eye:hover { background: color-mix(in srgb, var(--fg) 4%, var(--panel)); }
+.hb-eye:active { transform: scale(.97); }
+.hb[data-private="on"] .eye-hide, .hb:not([data-private="on"]) .eye-show { display: none; }
+.hb[data-private="on"] .money { color: transparent !important; background: color-mix(in srgb, var(--fg) 10%, transparent) !important; border-radius: 6px; user-select: none; }
+.hb[data-private="on"] .fin-pill.money { background: color-mix(in srgb, var(--fg) 8%, transparent) !important; }
+.hb[data-private="on"] .t-glass b.money { background: rgba(22,24,29,.1) !important; }
+@media (prefers-reduced-motion: no-preference) { .money { transition: color .2s, background .2s; } }
 .w-aside { font-size: 13px; color: var(--mute); }
 /* calendar */
 .cal { display: flex; flex-direction: column; gap: 14px; }
@@ -115,23 +123,26 @@ details.t[open] { overflow: visible; z-index: 3; }
 .hb-none { margin: 0; font-size: 14px; color: var(--mute); }
 </style>
 
-<div class="hb">
+<div class="hb" data-private="on">
   <header class="hb-head">
     <div>
       <h1 class="hb-hello" data-draw="hello">Hi, Emmett</h1>
       <p class="hb-date" data-draw="today">—</p>
     </div>
-    <input class="hb-search" id="hb-search" type="search" placeholder="Search projects" aria-label="Search projects">
+    <div class="hb-tools">
+      <button class="hb-eye" id="hb-eye" type="button" aria-pressed="false" aria-label="Show or hide money amounts"><span class="eye-show">Show numbers</span><span class="eye-hide">Hide numbers</span></button>
+      <input class="hb-search" id="hb-search" type="search" placeholder="Search projects" aria-label="Search projects">
+    </div>
   </header>
 
   <div class="hb-grid" id="personal">
-    <section class="w s7" id="finances" data-embeddable>
-      <h2 class="w-h"><span class="w-k k-fin"><i></i>Personal finances</span><span class="w-aside" data-draw="finasof" data-source="finance">—</span></h2>
-      <div class="fin" data-draw="fin" data-source="finance"></div>
-    </section>
-    <section class="w s5" id="upcoming" data-embeddable>
+    <section class="w s7" id="upcoming" data-embeddable>
       <h2 class="w-h"><span class="w-k k-cal"><i></i>Coming up</span><span class="w-aside">Next 7 days</span></h2>
       <div class="cal" data-draw="cal" data-source="cal_upcoming"></div>
+    </section>
+    <section class="w s5" id="finances" data-embeddable>
+      <h2 class="w-h"><span class="w-k k-fin"><i></i>Personal finances</span><span class="w-aside" data-draw="finasof" data-source="finance">—</span></h2>
+      <div class="fin" data-draw="fin" data-source="finance"></div>
     </section>
   </div>
 
@@ -163,8 +174,8 @@ details.t[open] { overflow: visible; z-index: 3; }
       <img class="t-logo" src="/_blob/601a752abdad90f835ada3ea3aadab0b" alt="">
       <span class="t-go" aria-hidden="true">↗</span>
       <span class="t-glass">
-        <span>Cash<b data-draw="cash" data-source="cash_total">—</b></span>
-        <span>This month<b data-draw="salesmonth" data-source="sales_month">—</b></span>
+        <span>Cash<b class="money" data-draw="cash" data-source="cash_total">—</b></span>
+        <span>This month<b class="money" data-draw="salesmonth" data-source="sales_month">—</b></span>
       </span>
     </a>
     <details class="t light tc-cet" data-name="cet sandbox events platform job board skills solicitations">
@@ -246,25 +257,18 @@ dash.draw('finasof', (el) => { const d = dash.data('finance'); const r = d.statu
 dash.draw('fin', (el) => {
   const d = dash.data('finance'); if (d.status !== 'ok') return failed(el, d, 'Finances');
   const S = {}; d.data.forEach((r, i) => { if (r.grp === 'summary') S[r.label] = { v: r.value, i }; });
-  const cell = (key) => mark(node('b', key === 'cashflow' && S[key] && S[key].v < 0 ? 'neg' : null, S[key] ? money2(S[key].v) : '—'), 'finance', 'value', 'grp=summary&label=' + key);
+  const cell = (key) => mark(node('b', 'money' + (key === 'cashflow' && S[key] && S[key].v < 0 ? ' neg' : ''), S[key] ? money2(S[key].v) : '—'), 'finance', 'value', 'grp=summary&label=' + key);
   const left = node('div');
-  const big = node('div', 'fin-big'); big.append(cell('total')); big.firstChild.className = '';
+  const big = node('div', 'fin-big'); big.append(cell('total')); big.firstChild.className = 'money';
   left.append(big, node('div', 'fin-cap', 'Cash and investments'));
-  if (S.gain) left.append(node('span', 'fin-pill', '+' + money2(S.gain.v) + (S.gain_pct ? ' (' + S.gain_pct.v + '%)' : '') + ' on investments'));
+  if (S.gain) left.append(node('span', 'fin-pill money', '+' + money2(S.gain.v) + (S.gain_pct ? ' (' + S.gain_pct.v + '%)' : '') + ' on investments'));
   const stats = node('div', 'fin-stats');
   [['spending', 'Spending'], ['cashflow', 'Cash flow'], ['debt', 'Cards owed']].forEach(([k, lab]) => { const c = node('div', 'fin-stat'); c.append(node('span', null, lab), cell(k)); stats.append(c); });
   left.append(stats);
   const right = node('div');
   const acc = node('ul', 'fin-acc');
-  d.data.filter((r) => r.grp === 'account').forEach((r) => { const li = node('li'); const n = node('div'); n.append(node('b', null, r.label), node('small', null, r.detail)); li.append(n, mark(node('span', 'v', d3.format('$,.2f')(r.value)), 'finance', 'value', 'grp=account&label=' + encodeURIComponent(r.label))); acc.append(li); });
+  d.data.filter((r) => r.grp === 'account').forEach((r) => { const li = node('li'); const n = node('div'); n.append(node('b', null, r.label), node('small', null, r.detail)); li.append(n, mark(node('span', 'v money', d3.format('$,.0f')(r.value)), 'finance', 'value', 'grp=account&label=' + encodeURIComponent(r.label))); acc.append(li); });
   right.append(acc);
-  const cats = d.data.filter((r) => r.grp === 'category'); const tot = d3.sum(cats, (r) => r.value);
-  if (tot > 0) {
-    const bar = node('div', 'fin-bar'); bar.title = 'Spending by category this month';
-    const leg = node('div', 'fin-leg');
-    cats.forEach((r, i) => { const seg = node('i'); seg.style.flex = String(r.value); seg.style.background = FINC[i % FINC.length]; bar.append(seg); const l = node('span'); const dot = node('i'); dot.style.background = FINC[i % FINC.length]; l.append(dot, r.label + ' ' + money2(r.value)); leg.append(l); });
-    right.append(bar, leg);
-  }
   el.replaceChildren(left, right);
 });
 
@@ -325,6 +329,10 @@ document.querySelectorAll('#hb-search').forEach((inp) => inp.addEventListener('i
   const q = inp.value.trim().toLowerCase(); let shown = 0;
   document.querySelectorAll('#projects .t').forEach((c) => { const hit = !q || (c.dataset.name || '').includes(q); c.hidden = !hit; if (hit) shown++; });
   document.querySelectorAll('#no-match').forEach((p) => { p.hidden = shown > 0; });
+}));
+document.querySelectorAll('#hb-eye').forEach((b) => b.addEventListener('click', () => {
+  const root = b.closest('.hb'); const hidden = root.getAttribute('data-private') === 'on';
+  root.setAttribute('data-private', hidden ? 'off' : 'on'); b.setAttribute('aria-pressed', hidden ? 'true' : 'false');
 }));
 document.addEventListener('click', (ev) => { document.querySelectorAll('details.t[open]').forEach((dt) => { if (!dt.contains(ev.target)) dt.open = false; }); });
 </script>
