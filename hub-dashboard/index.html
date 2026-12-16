@@ -15,10 +15,7 @@
 .hb-grid { display: grid; gap: 16px; grid-template-columns: repeat(12, minmax(0, 1fr)); }
 .s3 { grid-column: span 3; } .s7 { grid-column: span 7; } .s8 { grid-column: span 8; } .s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s6 { grid-column: span 6; } .s12 { grid-column: span 12; }
 @media (max-width: 980px) { .s3 { grid-column: span 6; } .s4, .s5, .s7, .s8 { grid-column: span 12; } }
-#projects { grid-template-columns: repeat(5, minmax(0, 1fr)); } #projects > .t { grid-column: auto; }
-@media (max-width: 980px) { #projects { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 640px) { #projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .hb-tools { width: 100%; } .hb-tools .hb-search { flex: 1; width: auto; } .s3, .s4, .s5, .s6, .s7, .s8 { grid-column: span 12; } .hb-hello { font-size: 28px; } .hb-search { width: 100%; } }
+@media (max-width: 640px) { .hb-tools { width: 100%; } .hb-tools .hb-search { flex: 1; width: auto; } .s3, .s4, .s5, .s6, .s7, .s8 { grid-column: span 12; } .hb-hello { font-size: 28px; } }
 .w { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
 .w-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; }
 .w-k { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
@@ -51,6 +48,8 @@
 .hb-eye:hover { background: color-mix(in srgb, var(--fg) 4%, var(--panel)); }
 .hb-eye:active { transform: scale(.97); }
 .hb[data-private="on"] .eye-hide, .hb:not([data-private="on"]) .eye-show { display: none; }
+.hb[data-private="on"] .ppl-n, .hb[data-private="on"] .ppl-a { filter: blur(6px); }
+.hb[data-private="on"] .g-spark { opacity: 0; }
 .hb[data-private="on"] .money { color: transparent !important; background: color-mix(in srgb, var(--fg) 10%, transparent) !important; border-radius: 6px; user-select: none; }
 .hb[data-private="on"] .fin-pill.money { background: color-mix(in srgb, var(--fg) 8%, transparent) !important; }
 .hb[data-private="on"] .t-glass b.money { background: rgba(22,24,29,.1) !important; }
@@ -84,7 +83,6 @@
 .t:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,.10); }
 .t:active { transform: scale(.985); transition-duration: .08s; }
 .t svg.art { position: absolute; left: 0; right: 0; bottom: 0; top: 56px; width: 100%; height: calc(100% - 56px); }
-#contacts svg.art { top: 30px; height: calc(100% - 112px); }
 .t-cap { position: absolute; left: 20px; right: 20px; bottom: 18px; }
 .t-name { font-family: var(--g); font-weight: 700; font-size: 24px; letter-spacing: -0.015em; line-height: 1.1; }
 .t-sub { font-size: 14px; opacity: .8; margin-top: 3px; }
@@ -96,6 +94,58 @@
 .t-glass span { font-size: 12px; color: #5B5E66; }
 .t-glass b { display: block; font-family: var(--g); font-size: 20px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
 .tc-contacts { background: linear-gradient(160deg, #11806D, #0B5D50); }
+.t-top { position: absolute; left: 20px; top: 18px; right: 60px; display: flex; flex-direction: column; }
+.t-top .t-name { font-size: 22px; } .t-top .t-sub { font-size: 13px; }
+.ppl { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
+.ppl-i { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 12px; background: rgba(255,255,255,.12); backdrop-filter: blur(8px); }
+.ppl-a { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #0B5D50; background: #E8F5F1; }
+.ppl-i:nth-child(2) .ppl-a { background: #F5B700; } .ppl-i:nth-child(3) .ppl-a { background: #7FD8C4; } .ppl-i:nth-child(4) .ppl-a { background: #fff; }
+.ppl-n { flex: 1; min-width: 0; font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ppl-d { font-size: 12px; opacity: .75; white-space: nowrap; }
+.ppl-none { font-size: 14px; opacity: .8; }
+/* to-do */
+.k-todo { color: #7B61FF; } .k-todo i { background: #7B61FF; }
+.td-add { display: flex; gap: 8px; }
+.td-in { flex: 1; min-width: 0; height: 38px; border-radius: 12px; border: 1px solid var(--line); background: color-mix(in srgb, var(--fg) 3%, transparent); color: var(--fg); padding: 0 12px; font: inherit; font-size: 14px; }
+.td-in:focus { outline: 2px solid color-mix(in srgb, #7B61FF 45%, transparent); outline-offset: 0; }
+.td-btn { height: 38px; padding: 0 14px; border-radius: 12px; border: 0; background: #16181D; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.td-btn:active { transform: scale(.97); }
+.td { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; max-height: 300px; overflow: auto; }
+.td li { display: flex; align-items: center; gap: 10px; padding: 8px 2px; border-top: 1px solid var(--line); }
+.td li:first-child { border-top: 0; }
+.td input[type=checkbox] { width: 18px; height: 18px; margin: 0; accent-color: #7B61FF; flex: none; cursor: pointer; }
+.td-t { flex: 1; min-width: 0; font-size: 15px; overflow-wrap: anywhere; }
+.td li.done .td-t { color: var(--mute); text-decoration: line-through; }
+.td-x { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 0; background: transparent; color: var(--mute); font-size: 16px; cursor: pointer; opacity: 0; }
+.td li:hover .td-x, .td-x:focus { opacity: 1; } .td-x:hover { background: color-mix(in srgb, var(--fg) 7%, transparent); }
+@media (hover: none) { .td-x { opacity: .6; } }
+.td-err { margin: 0; font-size: 13px; color: #C0392B; }
+.td-empty { font-size: 14px; color: var(--mute); padding: 4px 0; }
+/* richer project tiles */
+.hb .tc-canyon { display: flex; flex-direction: column; gap: 10px; padding: 16px 12px 12px; }
+.hb .tc-canyon img.t-logo { position: static; transform: none; width: 30%; max-width: 104px; margin: 2px 0 0 8px; }
+.tc-canyon .t-glass { position: static; margin-top: auto; }
+.t-say { display: block; padding: 0 8px; font-size: 14px; line-height: 1.4; color: #4A3A2A; }
+.t-say b { font-weight: 600; color: #16181D; }
+.tc-canyon .t-glass { display: flex; flex-direction: column; gap: 6px; }
+.g-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.g-spark { display: block; height: 34px; }
+.g-spark svg { display: block; width: 100%; height: 34px; overflow: visible; }
+.hb .tc-cet img.t-logo { top: 20px; left: 20px; transform: none; width: 46%; max-width: 150px; }
+.cet-list { position: absolute; left: 14px; right: 14px; top: 70px; bottom: 52px; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+.cet-i { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 8px; align-items: baseline; padding: 3px 6px; }
+.cet-i i { width: 8px; height: 8px; border-radius: 50%; background: #A6A6AD; transform: translateY(-1px); }
+.cet-i i.s-active { background: #1F9D55; } .cet-i i.s-waiting { background: #E5A93B; } .cet-i i.s-next { background: #2F6FEB; }
+.cet-n { font-size: 14px; font-weight: 600; } .cet-n small { font-weight: 500; font-size: 12px; color: #6E6E73; margin-left: 6px; }
+.cet-s { grid-column: 2; font-size: 12px; color: #6E6E73; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tc-learn { cursor: default; } .tc-learn:hover { transform: none; }
+.tc-learn .t-go { color: #fff; }
+.lsn { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
+.lsn a, .lsn span.lsn-i { display: block; padding: 9px 12px; border-radius: 12px; background: rgba(255,255,255,.12); transition: background .15s; }
+.lsn a:hover { background: rgba(255,255,255,.2); }
+.lsn b { display: block; font-size: 14px; font-weight: 500; line-height: 1.3; }
+.lsn small { font-size: 12px; opacity: .75; }
+#projects .t, #today .t { min-height: 270px; }
 .tc-canyon { background: #F7EFE4; } .tc-canyon .t-logo { width: 44%; max-width: 150px; }
 .tc-cet { background: #FFFFFF; } .tc-cet .t-logo { width: 68%; max-width: 230px; top: 40%; }
 .tc-learn { background: linear-gradient(160deg, #24603A, #1A4529); }
@@ -112,13 +162,13 @@ details.t[open] { overflow: visible; z-index: 3; }
 .t-chip { position: absolute; left: 12px; bottom: 12px; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; background: #16181D; color: #fff; }
 /* news */
 .nw { display: flex; flex-direction: column; }
-.nw a, .nw div.nw-i { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 2px 14px; align-items: baseline; padding: 12px 10px; margin: 0 -10px; border-radius: 12px; border-top: 1px solid var(--line); transition: background .15s; }
+.nw a, .nw div.nw-i { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; align-items: baseline; padding: 12px 10px; margin: 0 -10px; border-radius: 12px; border-top: 1px solid var(--line); transition: background .15s; }
 .nw > :first-child { border-top: 0; padding-top: 2px; }
 .nw a:hover + a, .nw a:hover { border-color: transparent; }
-.nw-s { grid-column: 2; }
+.nw-s { grid-column: 1; }
 .nw a:hover { background: color-mix(in srgb, var(--fg) 6%, transparent); }
-.nw-tag { justify-self: start; grid-row: span 2; white-space: nowrap; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; background: #F5B700; color: #16181D; }
-.nw-h { font-size: 16px; font-weight: 500; line-height: 1.3; }
+.nw-tag { justify-self: start; white-space: nowrap; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; background: #F5B700; color: #16181D; }
+.nw-h { font-size: 15px; font-weight: 500; line-height: 1.3; }
 .nw-s { font-size: 13px; color: var(--mute); }
 .hb-none { margin: 0; font-size: 14px; color: var(--mute); }
 </style>
@@ -126,78 +176,83 @@ details.t[open] { overflow: visible; z-index: 3; }
 <div class="hb" data-private="on">
   <header class="hb-head">
     <div>
-      <h1 class="hb-hello" data-draw="hello">Hi, Emmett</h1>
+      <h1 class="hb-hello" data-draw="hello">—</h1>
       <p class="hb-date" data-draw="today">—</p>
     </div>
     <div class="hb-tools">
-      <button class="hb-eye" id="hb-eye" type="button" aria-pressed="false" aria-label="Show or hide money amounts"><span class="eye-show">Show numbers</span><span class="eye-hide">Hide numbers</span></button>
+      <button class="hb-eye" id="hb-eye" type="button" aria-pressed="false" aria-label="Show or hide money and names"><span class="eye-show">Show private</span><span class="eye-hide">Hide private</span></button>
       <input class="hb-search" id="hb-search" type="search" placeholder="Search projects" aria-label="Search projects">
     </div>
   </header>
 
-  <div class="hb-grid" id="personal">
-    <section class="w s7" id="upcoming" data-embeddable>
+  <div class="hb-grid" id="today">
+    <section class="w s4" id="todo" data-embeddable>
+      <h2 class="w-h"><span class="w-k k-todo"><i></i>To-do</span><span class="w-aside" data-draw="todocount" data-source="todos">—</span></h2>
+      <form class="td-add" id="td-form" autocomplete="off">
+        <input class="td-in" id="td-input" type="text" maxlength="160" placeholder="Add a to-do" aria-label="New to-do">
+        <button class="td-btn" type="submit">Add</button>
+      </form>
+      <ul class="td" data-draw="todos" data-source="todos"></ul>
+      <p class="td-err" id="td-unsaved" hidden>That wasn’t saved.</p>
+    </section>
+    <section class="w s5" id="upcoming" data-embeddable>
       <h2 class="w-h"><span class="w-k k-cal"><i></i>Coming up</span><span class="w-aside">Next 7 days</span></h2>
       <div class="cal" data-draw="cal" data-source="cal_upcoming"></div>
     </section>
-    <section class="w s5" id="finances" data-embeddable>
+    <a class="t tc-contacts s3" id="contacts" data-name="contacts people tracker" href="https://claude.ai/artifact/RHXSDK9g4ugTCjGewD8MU5" target="_blank" rel="noopener">
+      <span class="t-top"><span class="t-name">Contacts</span><span class="t-sub">In touch lately</span></span>
+      <span class="t-go" aria-hidden="true">↗</span>
+      <span class="ppl" data-draw="intouch" data-source="intouch"></span>
+    </a>
+  </div>
+
+  <p class="hb-label">Money &amp; markets</p>
+  <div class="hb-grid" id="world">
+    <section class="w s4" id="finances" data-embeddable>
       <h2 class="w-h"><span class="w-k k-fin"><i></i>Personal finances</span><span class="w-aside" data-draw="finasof" data-source="finance">—</span></h2>
       <div class="fin" data-draw="fin" data-source="finance"></div>
     </section>
-  </div>
-
-  <p class="hb-label">Markets &amp; news</p>
-  <div class="hb-grid" id="world">
-    <section class="w s5" id="market" data-embeddable>
+    <section class="w s4" id="market" data-embeddable>
       <h2 class="w-h"><span class="w-k k-mkt"><i></i>Markets</span><span class="w-aside" data-draw="mktstate" data-source="market">—</span></h2>
       <ul class="mk" data-draw="market" data-source="market"></ul>
     </section>
-    <section class="w s7" id="news" data-embeddable>
+    <section class="w s4" id="news" data-embeddable>
       <h2 class="w-h"><span class="w-k k-news"><i></i>News</span><span class="w-aside">AI · defense tech · snacks</span></h2>
       <div class="nw" data-draw="news" data-source="news"></div>
     </section>
   </div>
 
-  <p class="hb-label">Projects &amp; people</p>
+  <p class="hb-label">Projects</p>
   <div class="hb-grid" id="projects">
-    <a class="t tc-contacts" id="contacts" data-name="contacts people tracker" href="https://claude.ai/artifact/RHXSDK9g4ugTCjGewD8MU5" target="_blank" rel="noopener">
-      <svg class="art" aria-hidden="true" viewBox="0 0 300 380" preserveAspectRatio="xMidYMin slice">
-        <g stroke="#7FD8C4" stroke-width="2" stroke-opacity="0.5" fill="none"><path d="M150 120 L80 70 M150 120 L230 60 M150 120 L250 170 M150 120 L100 200 M80 70 L40 120 M250 170 L210 240 M100 200 L210 240 M230 60 L250 170 M100 200 L60 260"></path></g>
-        <g fill="#1B9C84"><circle cx="40" cy="120" r="10"></circle><circle cx="210" cy="240" r="13"></circle><circle cx="230" cy="60" r="11"></circle><circle cx="60" cy="260" r="8"></circle></g>
-        <g fill="#E8F5F1"><circle cx="80" cy="70" r="13"></circle><circle cx="250" cy="170" r="14"></circle><circle cx="100" cy="200" r="12"></circle></g>
-        <circle cx="150" cy="120" r="34" fill="#F5B700"></circle><circle cx="150" cy="111" r="10" fill="#0B5D50"></circle><path d="M131 141 a19 15 0 0 1 38 0 z" fill="#0B5D50"></path>
-      </svg>
-      <span class="t-go" aria-hidden="true">↗</span>
-      <span class="t-cap"><span class="t-name" style="display:block">Contacts</span><span class="t-sub" style="display:block">Your People tracker</span></span>
-    </a>
-    <a class="t light tc-canyon" data-name="canyon bites operating os" href="https://canyon-bites-shared.vercel.app" target="_blank" rel="noopener" aria-label="Canyon Bites, open Canyon OS">
+    <a class="t light tc-canyon s3" data-name="canyon bites operating os" href="https://canyon-bites-shared.vercel.app" target="_blank" rel="noopener" aria-label="Canyon Bites, open Canyon OS">
       <img class="t-logo" src="/_blob/601a752abdad90f835ada3ea3aadab0b" alt="">
       <span class="t-go" aria-hidden="true">↗</span>
+      <span class="t-say" data-draw="canyonsay" data-source="canyon_stock">—</span>
       <span class="t-glass">
-        <span>Cash<b class="money" data-draw="cash" data-source="cash_total">—</b></span>
-        <span>This month<b class="money" data-draw="salesmonth" data-source="sales_month">—</b></span>
+        <span class="g-row"><span>Cash<b class="money" data-draw="cash" data-source="cash_total">—</b></span><span>This month<b class="money" data-draw="salesmonth" data-source="sales_month">—</b></span></span>
+        <span class="g-spark" data-draw="spark" data-source="sales_by_month"></span>
       </span>
     </a>
-    <details class="t light tc-cet" data-name="cet sandbox events platform job board skills solicitations">
-      <summary aria-label="CET Sandbox sites">
+    <details class="t light tc-cet s3" data-name="cet sandbox events platform job board skills solicitations">
+      <summary aria-label="CET Sandbox: work in progress and sites">
         <img class="t-logo" src="/_blob/89d430af596acc4f28480774ceb6b844" alt="">
+        <span class="cet-list" data-draw="cetwork" data-source="cet_active"></span>
         <span class="t-chip"><span data-draw="cetcount" data-source="projects">—</span> ▾</span>
       </summary>
       <div class="t-menu" data-draw="cetlinks" data-source="projects"></div>
     </details>
-    <a class="t tc-learn" data-name="learning lessons" href="https://claude.ai/artifact/NNbSBYePWLATDxsb8BTAZ8" target="_blank" rel="noopener">
-      <svg class="art" aria-hidden="true" viewBox="0 0 320 210" preserveAspectRatio="xMaxYMid meet"><circle cx="262" cy="50" r="24" fill="#F5B700"></circle><g transform="rotate(-28 200 105)"><path d="M140 105 Q200 45 260 105 Q200 165 140 105 Z" fill="#4E9A5E"></path><path d="M146 105 H254 M180 105 L166 87 M180 105 L166 123 M210 105 L196 83 M210 105 L196 127 M238 105 L228 89 M238 105 L228 121" stroke="#2C6B3B" stroke-width="3" fill="none" stroke-linecap="round"></path></g><g transform="rotate(24 262 140)"><path d="M228 140 Q262 108 296 140 Q262 172 228 140 Z" fill="#E08A2E"></path></g></svg>
-      <span class="t-go" aria-hidden="true">↗</span>
-      <span class="t-cap"><span class="t-name" style="display:block">Learning</span><span class="t-sub" style="display:block">Lessons you save</span></span>
-    </a>
-    <a class="t tc-brain" data-name="brain" href="https://github.com/emdan310/emmett-brain" target="_blank" rel="noopener">
+    <section class="t tc-learn s3" data-name="learning lessons">
+      <a class="t-go" href="https://claude.ai/artifact/NNbSBYePWLATDxsb8BTAZ8" target="_blank" rel="noopener" aria-label="Open Learning">↗</a>
+      <span class="t-top"><span class="t-name">Learning</span><span class="t-sub">Recent lessons</span></span>
+      <span class="lsn" data-draw="lessons" data-source="lessons"></span>
+    </section>
+    <a class="t tc-brain s3" data-name="brain" href="https://github.com/emdan310/emmett-brain" target="_blank" rel="noopener">
       <svg class="art" aria-hidden="true" viewBox="0 0 320 210" preserveAspectRatio="xMaxYMid meet"><g stroke="#4A4E58" stroke-width="3" fill="none" stroke-linecap="round"><path d="M240 206 V160 M240 160 L194 122 M240 160 L286 122 M194 122 L168 80 M194 122 L214 76 M286 122 L266 76 M286 122 L308 80 M214 76 L204 38 M266 76 L278 36"></path></g><g fill="#16181D" stroke="#8A8F9A" stroke-width="3"><circle cx="240" cy="160" r="10"></circle><circle cx="194" cy="122" r="9"></circle><circle cx="286" cy="122" r="9"></circle><circle cx="168" cy="80" r="7"></circle><circle cx="308" cy="80" r="7"></circle></g><g fill="#F5B700"><circle cx="214" cy="76" r="9"></circle><circle cx="266" cy="76" r="9"></circle><circle cx="204" cy="38" r="7"></circle><circle cx="278" cy="36" r="11"></circle></g></svg>
       <span class="t-go" aria-hidden="true">↗</span>
       <span class="t-cap"><span class="t-name" style="display:block">Brain</span><span class="t-sub" style="display:block">Coming later</span></span>
     </a>
   </div>
   <p class="hb-none" id="no-match" hidden>No project matches that.</p>
-
 </div>
 
 <script>
@@ -232,6 +287,30 @@ dash.loader('finance', { description: 'One row per line of the snapshot: the sum
   rows.push({ grp: 'asof', label: answer.asof || '', detail: '', value: 0 });
   return { columns: ['grp', 'label', 'detail', 'value'], rows };
 }});
+const gmailThreads = (answer) => { const a = typeof answer === 'string' ? JSON.parse(answer) : answer; return (a && a.threads) || []; };
+dash.loader('lessons', { description: 'One row per lesson email: its title without the "Lesson:" prefix, the date and the Gmail link.', fn: ({ answer }) => ({
+  columns: ['title', 'day', 'link'],
+  rows: gmailThreads(answer).map((t) => { const m = (t.messages || [])[0] || {}; return { title: String(m.subject || '').replace(/^\s*lesson:\s*/i, ''), day: String(m.date || '').slice(0, 10), link: t.viewUrl || m.viewUrl || '' }; }).filter((r) => r.title)
+}) });
+dash.loader('intouch', { description: 'One row per person: whoever sent you a message, or whoever you wrote to, on these threads (not you, not automated senders, not cc lists), with the last day you were in touch. Email addresses are dropped.', fn: ({ answer }) => {
+  const bot = /no-?reply|notification|mailer|^info@|support|bot|news|hello@|team@|updates?@|receipts?@|^poland@/i; const last = new Map();
+  gmailThreads(answer).forEach((t) => (t.messages || []).forEach((m) => {
+    const sent = (m.labelIds || []).includes('SENT'); const want = sent ? (m.toRecipients || []).map((e) => String(e).toLowerCase()) : [String(m.sender || '').toLowerCase()];
+    (m.addressDisplayNames || []).forEach((p) => {
+      const e = String(p.emailAddress || '').toLowerCase(); const n = (p.displayName || '').trim();
+      if (!n || !want.includes(e) || /^emmett\b/i.test(n) || bot.test(e) || !/\s/.test(n)) return;
+      const nice = n === n.toUpperCase() ? n.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()) : n;
+      const d = String(m.date || '').slice(0, 10); if (!last.has(nice) || last.get(nice) < d) last.set(nice, d);
+    });
+  }));
+  return { columns: ['name', 'last'], rows: [...last].map(([name, d]) => ({ name, last: d })).sort((x, y) => d3.descending(x.last, y.last)) };
+}});
+dash.loader('canyon_stock', { description: 'Rows from the SQL answer; counts as numbers.', fn: ({ answer }) => {
+  const m = typeof answer === 'string' && answer.match(/^<untrusted-data-[^>]+>\n([\s\S]*)\n<\/untrusted-data-/m);
+  if (!m) throw new Error(String(answer).slice(0, 300));
+  return JSON.parse(m[1]).map((r) => ({ flavor: r.flavor, on_hand: Number(r.on_hand), sold_7d: Number(r.sold_7d), status: r.status }));
+}});
+dash.calc('sales_by_month', { inputs: ['canyon_sales_monthly'], title: 'Canyon sales per month', description: 'Each month\'s sales, all channels added up.', fn: (sales) => d3.rollups(sales, (v) => d3.sum(v, (r) => r.net_sales), (r) => r.month).sort((a, b) => d3.ascending(a[0], b[0])).map(([month, total]) => ({ month, total })) });
 dash.calc('cash_total', { inputs: ['canyon_balances'], title: 'Canyon cash, all accounts', description: 'Sum of every account balance.', fn: (balances) => d3.sum(balances, (r) => r.balance) });
 dash.calc('sales_month', { inputs: ['canyon_sales_monthly'], title: 'Canyon sales this month', description: 'This month\'s sales, all channels.', fn: (sales) => { const last = d3.max(sales, (r) => r.month); return d3.sum(sales.filter((r) => r.month === last), (r) => r.net_sales); } });
 </script>
@@ -272,6 +351,81 @@ dash.draw('fin', (el) => {
   el.replaceChildren(left, right);
 });
 
+// to-do
+const todoPath = async () => { const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]); return [db, `data/users/${await user.id()}/hub/todos`]; };
+const todoErr = (ok) => document.querySelectorAll('#td-unsaved').forEach((p) => { p.hidden = ok; });
+const todoDo = async (fn) => { let ok = true; try { const [db, path] = await todoPath(); await fn(db, path); } catch { ok = false; } todoErr(ok); };
+window.hubTodoDo = todoDo;
+dash.draw('todocount', (el) => { const d = dash.data('todos'); if (d.status !== 'ok') { el.textContent = '—'; return; } const open = d.data.filter((r) => !r.done).length; el.textContent = open ? open + ' open' : 'All clear'; });
+dash.draw('todos', (el) => {
+  const d = dash.data('todos');
+  if (d.status !== 'ok') return failed(el, d, 'To-dos');
+  const rows = d.data.slice().sort((a, b) => d3.ascending(!!a.done, !!b.done) || d3.ascending(a.created || '', b.created || ''));
+  if (!rows.length) { el.replaceChildren(node('li', 'td-empty', 'Nothing yet. Add your first one above.')); return; }
+  el.replaceChildren(...rows.map((r) => {
+    const li = node('li', r.done ? 'done' : null);
+    const cb = node('input'); cb.type = 'checkbox'; cb.checked = !!r.done; cb.setAttribute('aria-label', 'Done');
+    cb.onchange = () => todoDo((db, path) => db.doc(`${path}/${r.id}`).set({ text: r.text, created: r.created || '', done: cb.checked }));
+    const x = node('button', 'td-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Delete');
+    x.onclick = () => todoDo((db, path) => db.doc(`${path}/${r.id}`).delete());
+    li.append(cb, mark(node('span', 'td-t', r.text), 'todos', 'text', 'id=' + encodeURIComponent(r.id)), x); return li;
+  }));
+});
+
+// contacts
+const ago = (day) => { const dt = parseDay(day); if (!dt) return ''; const n = Math.round((d3.utcDay.floor(new Date()) - dt) / 864e5); return n <= 0 ? 'today' : n === 1 ? 'yesterday' : n < 7 ? n + 'd ago' : Math.round(n / 7) + 'w ago'; };
+dash.draw('intouch', (el) => {
+  const d = dash.data('intouch'); if (d.status !== 'ok') return el.replaceChildren(node('span', 'ppl-none', d.status === 'error' ? 'Email didn’t load.' : ''));
+  if (!d.data.length) { el.replaceChildren(node('span', 'ppl-none', 'No one in the last 30 days.')); return; }
+  el.replaceChildren(...d.data.slice(0, 4).map((r) => { const i = node('span', 'ppl-i'); const ini = r.name.split(/\s+/).map((w) => w[0] || '').join('').slice(0, 2).toUpperCase();
+    i.append(node('span', 'ppl-a', ini), mark(node('span', 'ppl-n', r.name), 'intouch', 'name', 'name=' + encodeURIComponent(r.name)), node('span', 'ppl-d', ago(r.last))); return i; }));
+});
+
+// canyon
+dash.draw('canyonsay', (el) => {
+  const d = dash.data('canyon_stock'); if (d.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; }
+  const low = d.data.find((r) => (r.status === 'low' || r.status === 'out') && r.on_hand >= 0); const top = d.data[0]; const w = (r) => 'flavor=' + encodeURIComponent(r.flavor);
+  const b = (r, f, txt) => mark(node('b', null, txt), 'canyon_stock', f, w(r));
+  const parts = [];
+  if (top && top.sold_7d > 0) parts.push(b(top, 'flavor', top.flavor), ' is flying: ', b(top, 'sold_7d', d3.format(',')(top.sold_7d)), ' bags this week.');
+  if (low && low.status === 'out') parts.push(' ', b(low, 'flavor', low.flavor), ' is sold out.');
+  else if (low) parts.push(low === top ? ' Only ' : ' ' + low.flavor + ' is low: ', b(low, 'on_hand', d3.format(',')(low.on_hand)), low === top ? ' left, time to make more.' : ' left.');
+  if (!parts.length) parts.push('Quiet week: no bags sold yet.');
+  el.replaceChildren(...parts);
+});
+dash.draw('spark', (el) => {
+  const d = dash.data('sales_by_month'); if (d.status !== 'ok' || !d.data || d.data.length < 2) { el.replaceChildren(); return; }
+  const w = Math.max(80, el.clientWidth || 200), h = 34, rows = d.data;
+  const x = d3.scalePoint(rows.map((r) => r.month), [3, w - 3]), y = d3.scaleLinear([0, d3.max(rows, (r) => r.total) || 1], [h - 3, 4]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('role', 'img').attr('aria-label', 'Sales per month, last 6 months');
+  svg.append('path').attr('d', d3.area().x((r) => x(r.month)).y0(h).y1((r) => y(r.total)).curve(d3.curveMonotoneX)(rows)).attr('fill', 'rgba(199,91,42,.12)');
+  svg.append('path').attr('d', d3.line().x((r) => x(r.month)).y((r) => y(r.total)).curve(d3.curveMonotoneX)(rows)).attr('fill', 'none').attr('stroke', '#C75B2A').attr('stroke-width', 2);
+  const lastR = rows[rows.length - 1];
+  svg.append('circle').attr('cx', x(lastR.month)).attr('cy', y(lastR.total)).attr('r', 3.5).attr('fill', '#C75B2A');
+  svg.selectAll('title').data([0]).join('title').text(rows.map((r) => d3.utcFormat('%b')(d3.utcParse('%Y-%m')(r.month)) + ' ' + kmoney(r.total)).join(' · '));
+  el.replaceChildren(svg.node());
+});
+
+// cet
+const STATE = { Active: 's-active', Waiting: 's-waiting', 'Next up': 's-next' };
+dash.draw('cetwork', (el) => {
+  const d = dash.data('cet_active'); if (d.status !== 'ok') return failed(el, d, 'CET work');
+  el.replaceChildren(...d.data.slice().sort((a, b) => (a.order ?? 99) - (b.order ?? 99)).map((r) => {
+    const w = 'id=' + encodeURIComponent(r.id); const i = node('span', 'cet-i'); const dot = node('i', STATE[r.state] || null);
+    const n = mark(node('span', 'cet-n', r.name), 'cet_active', 'name', w); n.append(mark(node('small', null, r.state), 'cet_active', 'state', w));
+    i.append(dot, n, mark(node('span', 'cet-s', r.note || ''), 'cet_active', 'note', w)); return i;
+  }));
+});
+
+// learning
+dash.draw('lessons', (el) => {
+  const d = dash.data('lessons'); if (d.status !== 'ok') return el.replaceChildren(node('span', 'ppl-none', d.status === 'error' ? 'Lessons didn’t load.' : ''));
+  if (!d.data.length) { el.replaceChildren(node('span', 'ppl-none', 'No lessons yet.')); return; }
+  el.replaceChildren(...d.data.slice(0, 3).map((r, i) => { const u = safeUrl(r.link); const a = linkify(node(u ? 'a' : 'span', u ? null : 'lsn-i'), u);
+    const t = node('b', null, r.title); t.dataset.source = 'lessons'; t.dataset.field = 'title'; t.dataset.row = String(i);
+    const dt = parseDay(r.day); a.append(t, node('small', null, dt ? d3.utcFormat('%b %-d')(dt) : '')); return a; }));
+});
+
 dash.draw('cal', (el) => {
   const d = dash.data('cal_upcoming');
   if (d.status !== 'ok') return failed(el, d, 'Calendar');
@@ -308,7 +462,7 @@ dash.draw('market', (el) => {
 
 dash.draw('news', (el) => {
   const d = dash.data('news'); if (d.status !== 'ok') return failed(el, d, 'News');
-  const picks = d.data.map((r, i) => [r, i]).slice(0, 5);
+  const picks = d.data.map((r, i) => [r, i]).slice(0, 4);
   el.replaceChildren(...picks.map(([r, i]) => {
     const a = linkify(node(safeUrl(r.url) ? 'a' : 'div', safeUrl(r.url) ? null : 'nw-i'), safeUrl(r.url));
     const h = node('div', 'nw-h', r.headline); h.dataset.source = 'news'; h.dataset.field = 'headline'; h.dataset.row = String(i);
@@ -329,6 +483,11 @@ document.querySelectorAll('#hb-search').forEach((inp) => inp.addEventListener('i
   const q = inp.value.trim().toLowerCase(); let shown = 0;
   document.querySelectorAll('#projects .t').forEach((c) => { const hit = !q || (c.dataset.name || '').includes(q); c.hidden = !hit; if (hit) shown++; });
   document.querySelectorAll('#no-match').forEach((p) => { p.hidden = shown > 0; });
+}));
+document.querySelectorAll('#td-form').forEach((f) => f.addEventListener('submit', (ev) => {
+  ev.preventDefault(); const inp = f.querySelector('#td-input'); const text = inp ? inp.value.trim() : ''; if (!text) return;
+  inp.value = '';
+  if (window.hubTodoDo) window.hubTodoDo((db, path) => db.collection(path).add({ text, done: false, created: new Date().toISOString() }));
 }));
 document.querySelectorAll('#hb-eye').forEach((b) => b.addEventListener('click', () => {
   const root = b.closest('.hb'); const hidden = root.getAttribute('data-private') === 'on';
