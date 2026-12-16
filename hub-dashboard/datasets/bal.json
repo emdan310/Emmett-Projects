@@ -1,0 +1,1 @@
+{"title": "Canyon account balances", "description": "Each Canyon account's balance from Canyon OS.", "source": {"kind": "call", "connector": "Supabase", "tool": "execute_sql", "args": {"project_id": "bpjzhpxgdqukblbshcjx", "query": "select name, type, round(balance_cents / 100.0, 2) as balance, last_on from v_balances order by balance_cents desc;"}}, "langs": {"query": "sql"}}

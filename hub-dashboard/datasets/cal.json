@@ -1,0 +1,1 @@
+{"title": "Your calendar, next 7 days", "description": "Events on your Google Calendar from now through the next 7 days.", "source": {"kind": "call", "connector": "Google Calendar", "tool": "list_events", "args": {"orderBy": "startTime", "pageSize": 50}}}
