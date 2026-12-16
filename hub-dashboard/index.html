@@ -2,102 +2,157 @@
 <meta name="dash-form" content="dashboard">
 <style>
 @font-face { font-family: 'HubGrotesk'; src: url(/_blob/e9ad5feb6a57dd6375f8ecd23d8efa39) format('woff2'); font-weight: 300 700; font-display: swap; }
-.hx { --mute: var(--color-fg-muted); --line: var(--color-border-line); --g: 'HubGrotesk', system-ui, sans-serif; font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: 20px; max-width: 1180px; margin: 0 auto; }
-.hx a { color: inherit; text-decoration: none; }
-.hx-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
-.hx-e { width: 34px; height: 34px; border-radius: 10px; background: #16181D; color: #F5B700; display: grid; place-items: center; font-family: var(--g); font-weight: 700; font-size: 15px; }
-.hx-title { margin: 0; font-family: var(--g); font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
-.hx-search { margin-left: auto; height: 36px; width: 200px; max-width: 100%; border-radius: 999px; border: 1px solid var(--line); background: var(--color-panel); color: var(--color-fg); padding: 0 14px; font: inherit; font-size: 14px; box-sizing: border-box; }
-.hx-cols { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
-.hx-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-@media (max-width: 760px) { .hx-cols { grid-template-columns: minmax(0, 1fr); } .hx-search { margin-left: 0; width: 100%; } }
-.hx-card { background: var(--color-panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.hx-ct { margin: 0; font-size: 17px; font-weight: 500; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.hx-small { font-size: 13px; font-weight: 400; color: var(--mute); }
-.hx-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.hx-rows li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); }
-.hx-rows li:first-child { border-top: 0; padding-top: 2px; }
-.hx-rows a.row { display: contents; }
-.hx-ico { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--color-fg) 6%, transparent); color: var(--mute); font-size: 11px; font-weight: 700; letter-spacing: .02em; }
-.hx-date { width: 44px; border-radius: 8px; border: 1px solid var(--line); overflow: hidden; text-align: center; background: #fff; color: #16181D; }
-.hx-date b { display: block; background: #C2412D; color: #fff; font-size: 10px; font-weight: 600; letter-spacing: .04em; padding: 2px 0; }
-.hx-date span { display: block; font-size: 17px; padding: 3px 0 4px; }
-.hx-name { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hx-meta { font-size: 14px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-.hx-amt { font-size: 16px; font-variant-numeric: tabular-nums; text-align: right; }
-.hx-arrow { color: var(--mute); font-size: 16px; }
-.hx-chg { font-size: 14px; margin-top: 2px; color: var(--mute); }
-.hx-chg.down { color: var(--color-bad); }
-.hx-embed { min-height: 44px; }
-.hx-open { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 10px; background: var(--color-fg); color: var(--color-bg) !important; font-size: 14px; font-weight: 500; }
-.hx-h { margin: 8px 0 -4px; font-family: var(--g); font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
-.hx-covers { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
-.hx-cover { position: relative; display: block; height: 190px; border-radius: 18px; overflow: visible; cursor: pointer; }
-.hx-cover > .bg { position: absolute; inset: 0; border-radius: 18px; overflow: hidden; }
-.hx-cover .t { position: absolute; left: 18px; bottom: 14px; right: 18px; font-family: var(--g); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; color: #fff; }
-.hx-cover .chip { position: absolute; left: 14px; bottom: 14px; right: 14px; font-size: 13px; font-weight: 500; padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,.85); color: #16181D; font-variant-numeric: tabular-nums; backdrop-filter: blur(6px); }
-.hx-cover img { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); height: auto; }
-.hx-cover.canyon .bg { background: #F7EFE4; box-shadow: inset 0 0 0 1px #E3E3DE; } .hx-cover.canyon img { width: 42%; max-width: 150px; }
-.hx-cover.cet .bg { background: #fff; box-shadow: inset 0 0 0 1px #E3E3DE; } .hx-cover.cet img { width: 66%; max-width: 230px; }
-.hx-cover.learning .bg { background: #1F4D2E; } .hx-cover.brain .bg { background: #16181D; }
-.hx-cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-details.hx-cover > summary { list-style: none; display: block; height: 100%; }
-details.hx-cover > summary::-webkit-details-marker { display: none; }
-.hx-menu { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 8px); background: var(--color-panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--cds-shadow-popover); padding: 6px 14px; }
-.hx-menu .hx-rows li { grid-template-columns: minmax(0, 1fr) auto; }
-.hx-note { margin: 0; font-size: 13px; color: var(--mute); }
+.hb { --fg: var(--color-fg); --mute: var(--color-fg-muted); --line: var(--color-border-line); --panel: var(--color-panel); --g: 'HubGrotesk', system-ui, sans-serif;
+  font-family: var(--font-anthropic-sans); color: var(--fg); max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+.hb a { color: inherit; text-decoration: none; }
+.hb a.t, .hb details.t { color: #fff; } .hb a.t.light, .hb details.t.light { color: #16181D; }
+.hb-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 4px; }
+.hb-hello { margin: 0; font-family: var(--g); font-weight: 700; font-size: 34px; line-height: 1.05; letter-spacing: -0.025em; }
+.hb-date { margin: 6px 0 0; font-size: 15px; color: var(--mute); }
+.hb-search { height: 38px; width: 220px; max-width: 100%; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); padding: 0 16px; font: inherit; font-size: 14px; box-sizing: border-box; }
+.hb-search:focus { outline: 2px solid color-mix(in srgb, var(--fg) 25%, transparent); outline-offset: 1px; }
+.hb-label { margin: 0 0 -12px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+.hb-grid { display: grid; gap: 16px; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.s3 { grid-column: span 3; } .s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s6 { grid-column: span 6; } .s12 { grid-column: span 12; }
+@media (max-width: 980px) { .s3 { grid-column: span 6; } .s4, .s5 { grid-column: span 6; } }
+@media (max-width: 640px) { .s3, .s4, .s5, .s6 { grid-column: span 12; } .hb-hello { font-size: 28px; } .hb-search { width: 100%; } }
+.w { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+.w-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; }
+.w-k { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.w-k i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.k-cal { color: #D2402F; } .k-cal i { background: #D2402F; }
+.k-mkt { color: #2F6FEB; } .k-mkt i { background: #2F6FEB; }
+.k-news { color: #B06A00; } .k-news i { background: #E5A93B; }
+.w-aside { font-size: 13px; color: var(--mute); }
+/* calendar */
+.cal { display: flex; flex-direction: column; gap: 14px; }
+.cal-day { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; }
+.cal-d { text-align: center; line-height: 1; padding-top: 2px; }
+.cal-d small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #D2402F; }
+.cal-d b { display: block; font-family: var(--g); font-size: 28px; font-weight: 700; margin-top: 4px; letter-spacing: -0.02em; }
+.cal-ev { display: flex; flex-direction: column; gap: 6px; }
+.cal-e { display: block; padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, #D2402F 7%, transparent); border-left: 3px solid #D2402F; }
+.cal-e:hover { background: color-mix(in srgb, #D2402F 12%, transparent); }
+.cal-t { font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cal-m { font-size: 13px; color: var(--mute); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* markets */
+.mk { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.mk li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+.mk li:first-child { border-top: 0; padding-top: 0; }
+.mk-n { font-size: 15px; font-weight: 500; }
+.mk-s { font-size: 12px; color: var(--mute); margin-left: 6px; font-weight: 400; }
+.mk-r { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+.mk-p { font-size: 15px; }
+.mk-c { min-width: 64px; text-align: center; font-size: 13px; font-weight: 600; padding: 3px 8px; border-radius: 8px; color: #fff; background: #1F9D55; }
+.mk-c.dn { background: #D93A2E; }
+.mk-bar { grid-column: 1 / -1; position: relative; height: 3px; margin-top: 2px; border-radius: 4px; background: color-mix(in srgb, var(--fg) 8%, transparent); }
+.mk-bar i { position: absolute; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: #2F6FEB; transform: translateX(-50%); box-shadow: 0 0 0 2px var(--panel); }
+/* tiles */
+.t { position: relative; display: block; border-radius: 22px; overflow: hidden; min-height: 200px; color: #fff; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.t:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,.10); }
+.t:active { transform: scale(.985); transition-duration: .08s; }
+.t svg.art { position: absolute; left: 0; right: 0; bottom: 0; top: 56px; width: 100%; height: calc(100% - 56px); }
+#contacts svg.art { top: 40px; height: calc(100% - 120px); }
+.t-cap { position: absolute; left: 20px; right: 20px; bottom: 18px; }
+.t-name { font-family: var(--g); font-weight: 700; font-size: 24px; letter-spacing: -0.015em; line-height: 1.1; }
+.t-sub { font-size: 14px; opacity: .8; margin-top: 3px; }
+.t-go { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.18); backdrop-filter: blur(10px); font-size: 15px; }
+.t.light { color: #16181D; box-shadow: inset 0 0 0 1px #E6E2DA; }
+.t.light .t-go { background: rgba(22,24,29,.07); }
+.t-logo { position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%); height: auto; }
+.t-glass { position: absolute; left: 12px; right: 12px; bottom: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 10px 14px; border-radius: 14px; background: rgba(255,255,255,.9); box-shadow: 0 1px 3px rgba(0,0,0,.06); backdrop-filter: blur(14px) saturate(160%); color: #16181D; }
+.t-glass span { font-size: 12px; color: #5B5E66; }
+.t-glass b { display: block; font-family: var(--g); font-size: 20px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.tc-contacts { background: linear-gradient(160deg, #11806D, #0B5D50); min-height: 260px; }
+.tc-canyon { background: #F7EFE4; } .tc-canyon .t-logo { width: 44%; max-width: 150px; }
+.tc-cet { background: #FFFFFF; } .tc-cet .t-logo { width: 68%; max-width: 230px; top: 40%; }
+.tc-learn { background: linear-gradient(160deg, #24603A, #1A4529); }
+.tc-brain { background: linear-gradient(160deg, #22252C, #121418); }
+details.t > summary { list-style: none; display: block; position: absolute; inset: 0; cursor: pointer; }
+details.t > summary::-webkit-details-marker { display: none; }
+details.t[open] { overflow: visible; z-index: 3; }
+.t-menu { position: absolute; left: 0; right: 0; top: calc(100% + 8px); background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 16px 40px rgba(0,0,0,.16); padding: 6px; transform-origin: top center; }
+@media (prefers-reduced-motion: no-preference) { details.t[open] .t-menu { animation: hbpop .22s cubic-bezier(.2,.9,.3,1); } }
+@keyframes hbpop { from { opacity: 0; transform: scale(.96) translateY(-4px); } }
+.t-menu a { display: flex; flex-direction: column; padding: 10px 12px; border-radius: 10px; }
+.t-menu a:hover { background: color-mix(in srgb, var(--fg) 5%, transparent); }
+.t-menu b { font-size: 15px; font-weight: 500; } .t-menu span { font-size: 13px; color: var(--mute); }
+.t-chip { position: absolute; left: 12px; bottom: 12px; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; background: #16181D; color: #fff; }
+/* news */
+.nw { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .nw { grid-template-columns: minmax(0, 1fr); } }
+.nw a { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 16px; background: color-mix(in srgb, var(--fg) 3.5%, transparent); min-height: 110px; transition: background .15s; }
+.nw a:hover { background: color-mix(in srgb, var(--fg) 6%, transparent); }
+.nw-tag { align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; background: #F5B700; color: #16181D; }
+.nw-h { font-size: 16px; font-weight: 500; line-height: 1.3; }
+.nw-s { margin-top: auto; font-size: 13px; color: var(--mute); }
+.hb-none { margin: 0; font-size: 14px; color: var(--mute); }
 </style>
 
-<div class="hx">
-  <div class="hx-top">
-    <span class="hx-e" aria-hidden="true">E</span>
-    <h1 class="hx-title">Emmett's Hub</h1>
-    <input class="hx-search" id="hx-search" type="search" placeholder="Search projects" aria-label="Search projects">
+<div class="hb">
+  <header class="hb-head">
+    <div>
+      <h1 class="hb-hello" data-draw="hello">Hi, Emmett</h1>
+      <p class="hb-date" data-draw="today">—</p>
+    </div>
+    <input class="hb-search" id="hb-search" type="search" placeholder="Search projects" aria-label="Search projects">
+  </header>
+
+  <div class="hb-grid" id="personal">
+    <section class="w s5" id="upcoming" data-embeddable>
+      <h2 class="w-h"><span class="w-k k-cal"><i></i>Coming up</span><span class="w-aside">Next 7 days</span></h2>
+      <div class="cal" data-draw="cal" data-source="cal_upcoming"></div>
+    </section>
+    <section class="w s4" id="market" data-embeddable>
+      <h2 class="w-h"><span class="w-k k-mkt"><i></i>Markets</span><span class="w-aside" data-draw="mktstate" data-source="market">—</span></h2>
+      <ul class="mk" data-draw="market" data-source="market"></ul>
+    </section>
+    <a class="t tc-contacts s3" id="contacts" data-name="contacts people tracker" href="https://claude.ai/artifact/RHXSDK9g4ugTCjGewD8MU5" target="_blank" rel="noopener">
+      <svg class="art" aria-hidden="true" viewBox="0 0 300 380" preserveAspectRatio="xMidYMin slice">
+        <g stroke="#7FD8C4" stroke-width="2" stroke-opacity="0.5" fill="none"><path d="M150 120 L80 70 M150 120 L230 60 M150 120 L250 170 M150 120 L100 200 M80 70 L40 120 M250 170 L210 240 M100 200 L210 240 M230 60 L250 170 M100 200 L60 260"></path></g>
+        <g fill="#1B9C84"><circle cx="40" cy="120" r="10"></circle><circle cx="210" cy="240" r="13"></circle><circle cx="230" cy="60" r="11"></circle><circle cx="60" cy="260" r="8"></circle></g>
+        <g fill="#E8F5F1"><circle cx="80" cy="70" r="13"></circle><circle cx="250" cy="170" r="14"></circle><circle cx="100" cy="200" r="12"></circle></g>
+        <circle cx="150" cy="120" r="34" fill="#F5B700"></circle><circle cx="150" cy="111" r="10" fill="#0B5D50"></circle><path d="M131 141 a19 15 0 0 1 38 0 z" fill="#0B5D50"></path>
+      </svg>
+      <span class="t-go" aria-hidden="true">↗</span>
+      <span class="t-cap"><span class="t-name" style="display:block">Contacts</span><span class="t-sub" style="display:block">Your People tracker</span></span>
+    </a>
   </div>
 
-  <section class="hx-cols" id="personal">
-    <div class="hx-col">
-      <div class="hx-card" id="upcoming" data-embeddable>
-        <h2 class="hx-ct">Coming up <span class="hx-small">next 7 days</span></h2>
-        <ul class="hx-rows" data-draw="cal" data-source="cal_upcoming"></ul>
-      </div>
-      <div class="hx-card" id="market" data-embeddable>
-        <h2 class="hx-ct">Markets <span class="hx-small" data-draw="mktstate" data-source="market">—</span></h2>
-        <ul class="hx-rows" data-draw="market" data-source="market"></ul>
-      </div>
-    </div>
-    <div class="hx-col">
-      <div class="hx-card" id="contacts">
-        <h2 class="hx-ct">Contacts</h2>
-        <div id="people-embed" class="hx-embed" title="People tracker"><a class="hx-open" href="https://claude.ai/artifact/RHXSDK9g4ugTCjGewD8MU5" target="_blank" rel="noopener">Open your People tracker ↗</a></div>
-      </div>
-      <div class="hx-card" id="news" data-embeddable>
-        <h2 class="hx-ct">News</h2>
-        <ul class="hx-rows" data-draw="news" data-source="news"></ul>
-      </div>
-    </div>
-  </section>
-
-  <h2 class="hx-h">Projects</h2>
-  <div class="hx-covers" id="projects">
-    <a class="hx-cover canyon" data-name="canyon bites operating" href="https://canyon-bites-shared.vercel.app" target="_blank" rel="noopener" aria-label="Canyon Bites">
-      <span class="bg"><img src="/_blob/601a752abdad90f835ada3ea3aadab0b" alt=""></span>
-      <span class="chip"><span data-draw="cash" data-source="cash_total">—</span> cash · <span data-draw="salesmonth" data-source="sales_month">—</span> sold this month</span>
+  <p class="hb-label">Projects</p>
+  <div class="hb-grid" id="projects">
+    <a class="t light tc-canyon s3" data-name="canyon bites operating os" href="https://canyon-bites-shared.vercel.app" target="_blank" rel="noopener" aria-label="Canyon Bites, open Canyon OS">
+      <img class="t-logo" src="/_blob/601a752abdad90f835ada3ea3aadab0b" alt="">
+      <span class="t-go" aria-hidden="true">↗</span>
+      <span class="t-glass">
+        <span>Cash<b data-draw="cash" data-source="cash_total">—</b></span>
+        <span>Sold this month<b data-draw="salesmonth" data-source="sales_month">—</b></span>
+      </span>
     </a>
-    <details class="hx-cover cet" data-name="cet sandbox events job board skills solicitations">
-      <summary aria-label="CET Sandbox sites"><span class="bg"><img src="/_blob/89d430af596acc4f28480774ceb6b844" alt=""></span><span class="chip">CET Sandbox · <span data-draw="cetcount" data-source="projects">—</span></span></summary>
-      <div class="hx-menu"><ul class="hx-rows" data-draw="cetlinks" data-source="projects"></ul></div>
+    <details class="t light tc-cet s3" data-name="cet sandbox events platform job board skills solicitations">
+      <summary aria-label="CET Sandbox sites">
+        <img class="t-logo" src="/_blob/89d430af596acc4f28480774ceb6b844" alt="">
+        <span class="t-chip"><span data-draw="cetcount" data-source="projects">—</span> ▾</span>
+      </summary>
+      <div class="t-menu" data-draw="cetlinks" data-source="projects"></div>
     </details>
-    <a class="hx-cover learning" data-name="learning lessons" href="https://claude.ai/artifact/NNbSBYePWLATDxsb8BTAZ8" target="_blank" rel="noopener">
-      <span class="bg"><svg aria-hidden="true" viewBox="0 0 320 200" preserveAspectRatio="xMaxYMid meet"><circle cx="270" cy="44" r="26" fill="#F5B700"></circle><g transform="rotate(-28 210 110)"><path d="M150 110 Q210 50 270 110 Q210 170 150 110 Z" fill="#4E9A5E"></path><path d="M156 110 H264 M190 110 L176 92 M190 110 L176 128 M220 110 L206 88 M220 110 L206 132 M248 110 L238 94 M248 110 L238 126" stroke="#2C6B3B" stroke-width="3" fill="none" stroke-linecap="round"></path></g><g transform="rotate(24 270 150)"><path d="M236 150 Q270 118 304 150 Q270 182 236 150 Z" fill="#E08A2E"></path></g></svg></span>
-      <span class="t">Learning</span>
+    <a class="t tc-learn s3" data-name="learning lessons" href="https://claude.ai/artifact/NNbSBYePWLATDxsb8BTAZ8" target="_blank" rel="noopener">
+      <svg class="art" aria-hidden="true" viewBox="0 0 320 210" preserveAspectRatio="xMaxYMid meet"><circle cx="262" cy="50" r="24" fill="#F5B700"></circle><g transform="rotate(-28 200 105)"><path d="M140 105 Q200 45 260 105 Q200 165 140 105 Z" fill="#4E9A5E"></path><path d="M146 105 H254 M180 105 L166 87 M180 105 L166 123 M210 105 L196 83 M210 105 L196 127 M238 105 L228 89 M238 105 L228 121" stroke="#2C6B3B" stroke-width="3" fill="none" stroke-linecap="round"></path></g><g transform="rotate(24 262 140)"><path d="M228 140 Q262 108 296 140 Q262 172 228 140 Z" fill="#E08A2E"></path></g></svg>
+      <span class="t-go" aria-hidden="true">↗</span>
+      <span class="t-cap"><span class="t-name" style="display:block">Learning</span><span class="t-sub" style="display:block">Lessons you save</span></span>
     </a>
-    <a class="hx-cover brain" data-name="brain" href="https://github.com/emdan310/emmett-brain" target="_blank" rel="noopener">
-      <span class="bg"><svg aria-hidden="true" viewBox="0 0 320 200" preserveAspectRatio="xMaxYMid meet"><g stroke="#4A4E58" stroke-width="3" fill="none" stroke-linecap="round"><path d="M232 196 V150 M232 150 L186 112 M232 150 L278 112 M186 112 L160 70 M186 112 L206 66 M278 112 L258 66 M278 112 L300 70 M206 66 L196 28 M258 66 L270 26"></path></g><g fill="#16181D" stroke="#8A8F9A" stroke-width="3"><circle cx="232" cy="150" r="10"></circle><circle cx="186" cy="112" r="9"></circle><circle cx="278" cy="112" r="9"></circle><circle cx="160" cy="70" r="7"></circle><circle cx="300" cy="70" r="7"></circle></g><g fill="#F5B700"><circle cx="206" cy="66" r="9"></circle><circle cx="258" cy="66" r="9"></circle><circle cx="196" cy="28" r="7"></circle><circle cx="270" cy="26" r="11"></circle></g></svg></span>
-      <span class="t">Brain</span>
+    <a class="t tc-brain s3" data-name="brain" href="https://github.com/emdan310/emmett-brain" target="_blank" rel="noopener">
+      <svg class="art" aria-hidden="true" viewBox="0 0 320 210" preserveAspectRatio="xMaxYMid meet"><g stroke="#4A4E58" stroke-width="3" fill="none" stroke-linecap="round"><path d="M240 206 V160 M240 160 L194 122 M240 160 L286 122 M194 122 L168 80 M194 122 L214 76 M286 122 L266 76 M286 122 L308 80 M214 76 L204 38 M266 76 L278 36"></path></g><g fill="#16181D" stroke="#8A8F9A" stroke-width="3"><circle cx="240" cy="160" r="10"></circle><circle cx="194" cy="122" r="9"></circle><circle cx="286" cy="122" r="9"></circle><circle cx="168" cy="80" r="7"></circle><circle cx="308" cy="80" r="7"></circle></g><g fill="#F5B700"><circle cx="214" cy="76" r="9"></circle><circle cx="266" cy="76" r="9"></circle><circle cx="204" cy="38" r="7"></circle><circle cx="278" cy="36" r="11"></circle></g></svg>
+      <span class="t-go" aria-hidden="true">↗</span>
+      <span class="t-cap"><span class="t-name" style="display:block">Brain</span><span class="t-sub" style="display:block">Coming later</span></span>
     </a>
   </div>
-  <p class="hx-note" id="no-match" hidden>No project matches that.</p>
+  <p class="hb-none" id="no-match" hidden>No project matches that.</p>
+
+  <section class="w" id="news" data-embeddable>
+    <h2 class="w-h"><span class="w-k k-news"><i></i>News</span><span class="w-aside">AI · defense tech · snacks</span></h2>
+    <div class="nw" data-draw="news" data-source="news"></div>
+  </section>
 </div>
 
 <script>
@@ -119,10 +174,10 @@ dash.loader('cal_upcoming', { description: 'One row per event: day, time, title,
   }) };
 }});
 dash.loader('news', { description: 'The file\'s rows and note.', fn: ({ answer }) => ({ data: answer.rows, columns: ['topic', 'headline', 'source', 'url'], meta: answer.meta }) });
-dash.loader('market', { description: 'One row per symbol from the batch of quotes.', fn: ({ answer }) => {
+dash.loader('market', { description: 'One row per symbol from the batch of quotes, with its 52-week range.', fn: ({ answer }) => {
   const res = (answer && answer.data && answer.data.results) || [];
   if (!res.length) throw new Error((answer && answer.error) || 'No quotes came back');
-  return { columns: ['symbol', 'name', 'price', 'change', 'percent_change', 'is_open'], rows: res.map((r) => { const q = (r.response && r.response.data) || {}; return { symbol: q.symbol || '', name: q.name || '', price: Number(q.close), change: Number(q.change), percent_change: Number(q.percent_change), is_open: !!q.is_market_open }; }).filter((r) => r.symbol) };
+  return { columns: ['symbol', 'name', 'price', 'change', 'percent_change', 'is_open', 'low52', 'high52'], rows: res.map((r) => { const q = (r.response && r.response.data) || {}; const f = q.fifty_two_week || {}; return { symbol: q.symbol || '', name: q.name || '', price: Number(q.close), change: Number(q.change), percent_change: Number(q.percent_change), is_open: !!q.is_market_open, low52: Number(f.low), high52: Number(f.high) }; }).filter((r) => r.symbol) };
 }});
 dash.calc('cash_total', { inputs: ['canyon_balances'], title: 'Canyon cash, all accounts', description: 'Sum of every account balance.', fn: (balances) => d3.sum(balances, (r) => r.balance) });
 dash.calc('sales_month', { inputs: ['canyon_sales_monthly'], title: 'Canyon sales this month', description: 'This month\'s sales, all channels.', fn: (sales) => { const last = d3.max(sales, (r) => r.month); return d3.sum(sales.filter((r) => r.month === last), (r) => r.net_sales); } });
@@ -135,66 +190,72 @@ const safeUrl = (u) => (typeof u === 'string' && /^https?:\/\//.test(u)) ? u : n
 const time12 = (t) => { if (!/^\d\d:\d\d$/.test(t)) return t; let [h, m] = t.split(':').map(Number); const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return h + (m ? ':' + String(m).padStart(2, '0') : '') + ap; };
 const node = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const mark = (e, src, field, where) => { e.dataset.source = src; e.dataset.field = field; if (where != null) e.dataset.where = where; return e; };
-const stateText = (d, what) => d.status === 'error' ? what + ' didn’t load.' : '—';
-function rowEl(icon, name, meta, amt, href) {
-  const li = node('li'); const wrap = href ? node('a', 'row') : li;
-  if (href) { wrap.href = href; wrap.target = '_blank'; wrap.rel = 'noopener'; }
-  const mid = node('div'); mid.append(name, node('div', 'hx-meta', meta));
-  if (icon) wrap.append(icon); wrap.append(mid, amt || node('span', 'hx-arrow', href ? '↗' : ''));
-  if (href) li.append(wrap); return li;
-}
+const linkify = (e, u) => { if (u) { e.href = u; e.target = '_blank'; e.rel = 'noopener'; } return e; };
+const failed = (el, d, what) => el.replaceChildren(node('p', 'hb-none', d.status === 'error' ? what + ' didn’t load.' : ''));
 
+dash.draw('hello', (el) => { const h = new Date().getHours(); el.textContent = (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') + ', Emmett'; });
+dash.draw('today', (el) => { el.textContent = d3.timeFormat('%A, %B %-d')(new Date()); });
 dash.draw('cash', (el) => { const d = dash.data('cash_total'); el.textContent = d.status === 'ok' && d.data != null ? kmoney(d.data) : '—'; });
 dash.draw('salesmonth', (el) => { const d = dash.data('sales_month'); el.textContent = d.status === 'ok' && d.data != null ? kmoney(d.data) : '—'; });
 
 dash.draw('cal', (el) => {
   const d = dash.data('cal_upcoming');
-  if (d.status !== 'ok') { el.replaceChildren(node('li', 'hx-meta', stateText(d, 'Calendar'))); return; }
-  if (!d.data.length) { el.replaceChildren(node('li', 'hx-meta', 'Nothing in the next 7 days.')); return; }
-  el.replaceChildren(...d.data.slice(0, 5).map((r, i) => {
-    const dt = r.day ? parseDay(r.day) : null; const tile = node('div', 'hx-date');
-    tile.append(node('b', null, dt ? d3.utcFormat('%b')(dt).toUpperCase() : ''), node('span', null, dt ? d3.utcFormat('%-d')(dt) : ''));
-    const n = node('div', 'hx-name', r.title); n.dataset.source = 'cal_upcoming'; n.dataset.field = 'title'; n.dataset.row = String(i);
-    return rowEl(tile, n, (dt ? d3.utcFormat('%A')(dt) + ' · ' : '') + time12(r.time) + (r.location ? ' · ' + r.location : ''), null, safeUrl(r.link));
+  if (d.status !== 'ok') return failed(el, d, 'Calendar');
+  if (!d.data.length) { el.replaceChildren(node('p', 'hb-none', 'Nothing in the next 7 days.')); return; }
+  const days = d3.groups(d.data.map((r, i) => ({ ...r, i })), (r) => r.day).slice(0, 4);
+  el.replaceChildren(...days.map(([day, evs]) => {
+    const dt = parseDay(day); const row = node('div', 'cal-day');
+    const dd = node('div', 'cal-d'); dd.append(node('small', null, dt ? d3.utcFormat('%a')(dt) : ''), node('b', null, dt ? d3.utcFormat('%-d')(dt) : ''));
+    const list = node('div', 'cal-ev');
+    evs.slice(0, 3).forEach((r) => {
+      const a = linkify(node(safeUrl(r.link) ? 'a' : 'div', 'cal-e'), safeUrl(r.link));
+      const t = node('div', 'cal-t', r.title); t.dataset.source = 'cal_upcoming'; t.dataset.field = 'title'; t.dataset.row = String(r.i);
+      a.append(t, node('div', 'cal-m', time12(r.time) + (r.location ? ' · ' + r.location : ''))); list.append(a);
+    });
+    row.append(dd, list); return row;
   }));
 });
 
 const LABEL = { SPY: 'S&P 500', QQQ: 'Nasdaq 100', DIA: 'Dow', CRWV: 'CoreWeave', IRDM: 'Iridium', 'BTC/USD': 'Bitcoin' };
-dash.draw('mktstate', (el) => { const d = dash.data('market'); const s = d.status === 'ok' ? d.data.find((r) => r.symbol === 'SPY') : null; el.textContent = s ? (s.is_open ? 'open now' : 'closed') : ''; });
+dash.draw('mktstate', (el) => { const d = dash.data('market'); const s = d.status === 'ok' ? d.data.find((r) => r.symbol === 'SPY') : null; el.textContent = s ? (s.is_open ? 'Market open' : 'Market closed') : ''; });
 dash.draw('market', (el) => {
-  const d = dash.data('market'); if (d.status !== 'ok') { el.replaceChildren(node('li', 'hx-meta', stateText(d, 'Markets'))); return; }
+  const d = dash.data('market'); if (d.status !== 'ok') return failed(el, d, 'Markets');
   el.replaceChildren(...d.data.map((r) => {
-    const w = 'symbol=' + encodeURIComponent(r.symbol); const up = r.percent_change >= 0;
-    const amt = node('div', 'hx-amt'); amt.append(mark(node('div', null, r.price >= 1000 ? d3.format(',.0f')(r.price) : d3.format(',.2f')(r.price)), 'market', 'price', w));
-    amt.append(mark(node('div', 'hx-chg' + (up ? '' : ' down'), (up ? '+' : '') + d3.format('.2f')(r.percent_change) + '%'), 'market', 'percent_change', w));
-    return rowEl(node('div', 'hx-ico', r.symbol.replace('/USD', '')), mark(node('div', 'hx-name', LABEL[r.symbol] || r.name), 'market', 'symbol', w), r.symbol, amt, null);
+    const w = 'symbol=' + encodeURIComponent(r.symbol); const up = r.percent_change >= 0; const li = node('li');
+    const n = mark(node('div', 'mk-n', LABEL[r.symbol] || r.name), 'market', 'symbol', w); n.append(node('span', 'mk-s', r.symbol.replace('/USD', '')));
+    const right = node('div', 'mk-r');
+    right.append(mark(node('span', 'mk-p', r.price >= 1000 ? d3.format(',.0f')(r.price) : d3.format(',.2f')(r.price)), 'market', 'price', w),
+      mark(node('span', 'mk-c' + (up ? '' : ' dn'), (up ? '+' : '') + d3.format('.2f')(r.percent_change) + '%'), 'market', 'percent_change', w));
+    li.append(n, right);
+    if (r.high52 > r.low52) { const bar = node('div', 'mk-bar'); bar.title = '52-week range'; const dot = node('i'); dot.style.left = Math.max(0, Math.min(100, 100 * (r.price - r.low52) / (r.high52 - r.low52))) + '%'; bar.append(dot); li.append(bar); }
+    return li;
   }));
 });
 
 dash.draw('news', (el) => {
-  const d = dash.data('news'); if (d.status !== 'ok') { el.replaceChildren(node('li', 'hx-meta', stateText(d, 'News'))); return; }
+  const d = dash.data('news'); if (d.status !== 'ok') return failed(el, d, 'News');
   const seen = new Set(); const picks = [];
   d.data.forEach((r, i) => { if (!seen.has(r.topic)) { seen.add(r.topic); picks.push([r, i]); } });
-  el.replaceChildren(...picks.map(([r, i]) => { const n = node('div', 'hx-name', r.headline); n.dataset.source = 'news'; n.dataset.field = 'headline'; n.dataset.row = String(i); return rowEl(null, n, r.topic + ' · ' + r.source, null, safeUrl(r.url)); }));
-  el.querySelectorAll('li').forEach((li) => { li.style.gridTemplateColumns = 'minmax(0,1fr) auto'; });
+  el.replaceChildren(...picks.slice(0, 3).map(([r, i]) => {
+    const a = linkify(node(safeUrl(r.url) ? 'a' : 'div'), safeUrl(r.url));
+    const h = node('div', 'nw-h', r.headline); h.dataset.source = 'news'; h.dataset.field = 'headline'; h.dataset.row = String(i);
+    a.append(node('span', 'nw-tag', r.topic), h, node('span', 'nw-s', r.source)); return a;
+  }));
 });
 
 const cetRows = (d) => d.data.filter((r) => r.org === 'CET Sandbox').sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 dash.draw('cetcount', (el) => { const d = dash.data('projects'); el.textContent = d.status === 'ok' ? cetRows(d).length + ' sites' : '—'; });
 dash.draw('cetlinks', (el) => {
-  const d = dash.data('projects'); if (d.status !== 'ok') { el.replaceChildren(node('li', 'hx-meta', stateText(d, 'Sites'))); return; }
-  el.replaceChildren(...cetRows(d).map((r) => { const u = safeUrl(r.url); return rowEl(null, mark(node('div', 'hx-name', r.name), 'projects', 'name', 'id=' + encodeURIComponent(r.id)), r.what || '', null, u); }));
+  const d = dash.data('projects'); if (d.status !== 'ok') return failed(el, d, 'Sites');
+  el.replaceChildren(...cetRows(d).map((r) => { const a = linkify(node('a'), safeUrl(r.url)); a.append(mark(node('b', null, r.name), 'projects', 'name', 'id=' + encodeURIComponent(r.id)), node('span', null, r.what || '')); return a; }));
 });
 </script>
 
 <script>
-document.querySelectorAll('#hx-search').forEach((inp) => inp.addEventListener('input', () => {
+document.querySelectorAll('#hb-search').forEach((inp) => inp.addEventListener('input', () => {
   const q = inp.value.trim().toLowerCase(); let shown = 0;
-  document.querySelectorAll('.hx-cover').forEach((c) => { const hit = !q || (c.dataset.name || '').includes(q); c.hidden = !hit; if (hit) shown++; });
+  document.querySelectorAll('#projects .t').forEach((c) => { const hit = !q || (c.dataset.name || '').includes(q); c.hidden = !hit; if (hit) shown++; });
   document.querySelectorAll('#no-match').forEach((p) => { p.hidden = shown > 0; });
 }));
-document.addEventListener('click', (ev) => { document.querySelectorAll('details.hx-cover[open]').forEach((dt) => { if (!dt.contains(ev.target)) dt.open = false; }); });
-document.querySelectorAll('#people-embed').forEach((el) => {
-  claude.use('embed').then((embed) => embed && embed.render && embed.render(el, { server: 'Artifacts', tool: 'render_artifact', input: { slug: 'https://claude.ai/artifact/RHXSDK9g4ugTCjGewD8MU5' }, theme: 'light' })).catch(() => {});
-});
+document.addEventListener('click', (ev) => { document.querySelectorAll('details.t[open]').forEach((dt) => { if (!dt.contains(ev.target)) dt.open = false; }); });
 </script>
