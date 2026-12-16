@@ -1,91 +1,69 @@
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
-.hx { --mute: var(--color-fg-muted); --line: var(--color-border-line); font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: 20px; max-width: 1180px; margin: 0 auto; }
+@font-face { font-family: 'HubGrotesk'; src: url(/_blob/e9ad5feb6a57dd6375f8ecd23d8efa39) format('woff2'); font-weight: 300 700; font-display: swap; }
+.hx { --mute: var(--color-fg-muted); --line: var(--color-border-line); --g: 'HubGrotesk', system-ui, sans-serif; font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: 20px; max-width: 1180px; margin: 0 auto; }
 .hx a { color: inherit; text-decoration: none; }
-.hx-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-.hx-title { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; }
-.hx-sec { margin: 12px 0 -4px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
-.hx-add summary { cursor: pointer; font-size: 14px; color: var(--mute); }
-.hx-add[open] summary { margin-bottom: 10px; }
-.hx-tabs { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: color-mix(in srgb, var(--color-fg) 6%, transparent); margin-left: auto; flex-wrap: wrap; }
-.hx-tab { border: 0; background: none; font: inherit; font-size: 14px; color: var(--mute); padding: 6px 14px; border-radius: 8px; cursor: pointer; }
-.hx-tab[aria-selected="true"] { background: var(--color-panel); color: var(--color-fg); box-shadow: 0 1px 2px rgba(0,0,0,.08); font-weight: 500; }
+.hx-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.hx-e { width: 34px; height: 34px; border-radius: 10px; background: #16181D; color: #F5B700; display: grid; place-items: center; font-family: var(--g); font-weight: 700; font-size: 15px; }
+.hx-title { margin: 0; font-family: var(--g); font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+.hx-search { margin-left: auto; height: 36px; width: 200px; max-width: 100%; border-radius: 999px; border: 1px solid var(--line); background: var(--color-panel); color: var(--color-fg); padding: 0 14px; font: inherit; font-size: 14px; box-sizing: border-box; }
 .hx-cols { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
 .hx-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-@media (max-width: 760px) { .hx-cols { grid-template-columns: minmax(0, 1fr); } .hx-sec { margin: 12px 0 -4px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
-.hx-add summary { cursor: pointer; font-size: 14px; color: var(--mute); }
-.hx-add[open] summary { margin-bottom: 10px; }
-.hx-tabs { margin-left: 0; } }
-.hx-card { background: var(--color-panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.hx-ct { margin: 0; font-size: 17px; font-weight: 500; }
-.hx-big { font-size: 44px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.05; font-variant-numeric: tabular-nums; }
-.hx-sub { margin: -6px 0 0; font-size: 14px; color: var(--mute); }
-.hx-pill { align-self: flex-start; font-size: 14px; padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--color-ok) 14%, transparent); color: var(--color-ok); }
-.hx-pill.warn { background: color-mix(in srgb, var(--color-warn) 16%, transparent); color: var(--color-warn); }
-.hx-seg { display: flex; gap: 3px; height: 10px; }
-.hx-seg i { display: block; height: 100%; border-radius: 999px; min-width: 6px; }
-.hx-leg { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-.hx-leg li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 12px; align-items: center; font-size: 16px; font-variant-numeric: tabular-nums; }
-.hx-dot { width: 14px; height: 14px; border-radius: 50%; }
-.hx-leg em { font-style: normal; color: var(--mute); margin-left: 6px; }
+@media (max-width: 760px) { .hx-cols { grid-template-columns: minmax(0, 1fr); } .hx-search { margin-left: 0; width: 100%; } }
+.hx-card { background: var(--color-panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.hx-ct { margin: 0; font-size: 17px; font-weight: 500; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.hx-small { font-size: 13px; font-weight: 400; color: var(--mute); }
 .hx-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.hx-rows li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.hx-rows li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); }
 .hx-rows li:first-child { border-top: 0; padding-top: 2px; }
 .hx-rows a.row { display: contents; }
-.hx-ico { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; background: #fff; font-size: 18px; font-weight: 600; color: #16181D; }
-.hx-ico img { width: 80%; height: auto; }
-.hx-ico.dark { background: #16181D; color: #F5B700; border-color: #16181D; }
-.hx-ico.teal { background: #0E6B5C; color: #fff; border-color: #0E6B5C; }
-.hx-ico.green { background: #1F4D2E; color: #fff; border-color: #1F4D2E; }
-.hx-ico.gray { background: color-mix(in srgb, var(--color-fg) 6%, transparent); color: var(--mute); border-color: transparent; }
+.hx-ico { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--color-fg) 6%, transparent); color: var(--mute); font-size: 11px; font-weight: 700; letter-spacing: .02em; }
 .hx-date { width: 44px; border-radius: 8px; border: 1px solid var(--line); overflow: hidden; text-align: center; background: #fff; color: #16181D; }
 .hx-date b { display: block; background: #C2412D; color: #fff; font-size: 10px; font-weight: 600; letter-spacing: .04em; padding: 2px 0; }
 .hx-date span { display: block; font-size: 17px; padding: 3px 0 4px; }
 .hx-name { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hx-meta { font-size: 14px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
 .hx-amt { font-size: 16px; font-variant-numeric: tabular-nums; text-align: right; }
-.hx-arrow { color: var(--mute); font-size: 18px; }
-.hx-group { font-size: 14px; color: var(--mute); padding: 14px 0 2px; }
-.hx-group:first-child { padding-top: 0; }
-.hx-total { display: flex; justify-content: space-between; font-size: 16px; color: var(--mute); border-top: 1px solid var(--line); padding-top: 14px; font-variant-numeric: tabular-nums; }
-.hx-total b { color: var(--color-fg); font-weight: 400; }
-.hx-chart { position: relative; min-height: 150px; }
-.hx-chart svg text { fill: var(--cds-text-secondary); font-size: 13px; }
-.hx-donutbox { background: color-mix(in srgb, var(--color-fg) 4%, transparent); border-radius: 14px; position: relative; min-height: 240px; display: grid; place-items: center; }
-.hx-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: 8px; padding: 6px 9px; font-size: 13px; white-space: nowrap; }
-.hx-empty { margin: 0; font-size: 15px; color: var(--mute); }
-.hx-form { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); align-items: end; }
-.hx-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--mute); }
-.hx-form input { font: inherit; font-size: 15px; height: 38px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--color-bg); color: var(--color-fg); min-width: 0; box-sizing: border-box; }
-.hx-btn { height: 38px; padding: 0 16px; border-radius: 10px; border: 0; background: var(--color-fg); color: var(--color-bg); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.hx-arrow { color: var(--mute); font-size: 16px; }
+.hx-chg { font-size: 14px; margin-top: 2px; color: var(--mute); }
+.hx-chg.down { color: var(--color-bad); }
 .hx-embed { min-height: 44px; }
 .hx-open { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 10px; background: var(--color-fg); color: var(--color-bg) !important; font-size: 14px; font-weight: 500; }
-.hx-small { font-size: 13px; font-weight: 400; color: var(--mute); }
-.hx-ct { display: flex; justify-content: space-between; align-items: baseline; }
-.hx-tk { font-size: 11px; font-weight: 700; letter-spacing: .02em; }
-.hx-chg { font-size: 14px; margin-top: 2px; }
-.hx-chg.up { color: var(--color-ok); } .hx-chg.down { color: var(--color-bad); }
-.hx-warn { margin: 0; font-size: 13px; color: var(--color-bad); }
+.hx-h { margin: 8px 0 -4px; font-family: var(--g); font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+.hx-covers { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.hx-cover { position: relative; display: block; height: 190px; border-radius: 18px; overflow: visible; cursor: pointer; }
+.hx-cover > .bg { position: absolute; inset: 0; border-radius: 18px; overflow: hidden; }
+.hx-cover .t { position: absolute; left: 18px; bottom: 14px; right: 18px; font-family: var(--g); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; color: #fff; }
+.hx-cover .chip { position: absolute; left: 14px; bottom: 14px; right: 14px; font-size: 13px; font-weight: 500; padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,.85); color: #16181D; font-variant-numeric: tabular-nums; backdrop-filter: blur(6px); }
+.hx-cover img { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); height: auto; }
+.hx-cover.canyon .bg { background: #F7EFE4; box-shadow: inset 0 0 0 1px #E3E3DE; } .hx-cover.canyon img { width: 42%; max-width: 150px; }
+.hx-cover.cet .bg { background: #fff; box-shadow: inset 0 0 0 1px #E3E3DE; } .hx-cover.cet img { width: 66%; max-width: 230px; }
+.hx-cover.learning .bg { background: #1F4D2E; } .hx-cover.brain .bg { background: #16181D; }
+.hx-cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+details.hx-cover > summary { list-style: none; display: block; height: 100%; }
+details.hx-cover > summary::-webkit-details-marker { display: none; }
+.hx-menu { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 8px); background: var(--color-panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--cds-shadow-popover); padding: 6px 14px; }
+.hx-menu .hx-rows li { grid-template-columns: minmax(0, 1fr) auto; }
+.hx-note { margin: 0; font-size: 13px; color: var(--mute); }
 </style>
 
 <div class="hx">
-  <div class="hx-top"><h1 class="hx-title">Emmett's Hub</h1></div>
+  <div class="hx-top">
+    <span class="hx-e" aria-hidden="true">E</span>
+    <h1 class="hx-title">Emmett's Hub</h1>
+    <input class="hx-search" id="hx-search" type="search" placeholder="Search projects" aria-label="Search projects">
+  </div>
 
-  <h2 class="hx-sec">Personal</h2>
-  <section id="personal" class="hx-cols">
+  <section class="hx-cols" id="personal">
     <div class="hx-col">
       <div class="hx-card" id="upcoming" data-embeddable>
-        <h2 class="hx-ct">Coming up</h2>
+        <h2 class="hx-ct">Coming up <span class="hx-small">next 7 days</span></h2>
         <ul class="hx-rows" data-draw="cal" data-source="cal_upcoming"></ul>
       </div>
       <div class="hx-card" id="market" data-embeddable>
-        <h2 class="hx-ct">Markets <small class="hx-small" data-draw="mktstate" data-source="market">—</small></h2>
+        <h2 class="hx-ct">Markets <span class="hx-small" data-draw="mktstate" data-source="market">—</span></h2>
         <ul class="hx-rows" data-draw="market" data-source="market"></ul>
-      </div>
-      <div class="hx-card" id="news" data-embeddable>
-        <h2 class="hx-ct">News</h2>
-        <ul class="hx-rows" data-draw="news" data-source="news"></ul>
       </div>
     </div>
     <div class="hx-col">
@@ -93,58 +71,33 @@
         <h2 class="hx-ct">Contacts</h2>
         <div id="people-embed" class="hx-embed" title="People tracker"><a class="hx-open" href="https://claude.ai/artifact/RHXSDK9g4ugTCjGewD8MU5" target="_blank" rel="noopener">Open your People tracker ↗</a></div>
       </div>
-      <div class="hx-card" id="personal-projects" data-embeddable>
-        <h2 class="hx-ct">My projects</h2>
-        <ul class="hx-rows" data-draw="projorg" data-org="Personal" data-source="projects"></ul>
+      <div class="hx-card" id="news" data-embeddable>
+        <h2 class="hx-ct">News</h2>
+        <ul class="hx-rows" data-draw="news" data-source="news"></ul>
       </div>
     </div>
   </section>
 
-  <h2 class="hx-sec">Canyon Bites</h2>
-  <section id="canyon" class="hx-cols">
-    <div class="hx-col">
-      <div class="hx-card" id="cash" data-embeddable>
-        <h2 class="hx-ct">Cash</h2>
-        <div class="hx-big" data-draw="cash" data-source="cash_total">—</div>
-        <div class="hx-pill warn"><span data-draw="owed" data-source="owed_total">—</span> still owed by stores</div>
-        <div class="hx-seg" data-draw="seg" data-source="canyon_balances"></div>
-        <ul class="hx-leg" data-draw="balleg" data-source="canyon_balances"></ul>
-      </div>
-      <div class="hx-card" id="sales" data-embeddable>
-        <h2 class="hx-ct">Sales this month</h2>
-        <div class="hx-big" data-draw="salesmonth" data-source="sales_month">—</div>
-        <p class="hx-sub" data-draw="monthrange">—</p>
-        <div class="hx-chart" data-draw="bars" data-source="canyon_sales_monthly"></div>
-      </div>
-      <div class="hx-card" id="canyon-links" data-embeddable>
-        <h2 class="hx-ct">Open</h2>
-        <ul class="hx-rows" data-draw="projorg" data-org="Canyon Bites" data-source="projects"></ul>
-      </div>
-    </div>
-    <div class="hx-col">
-      <div class="hx-card" id="channels" data-embeddable>
-        <h2 class="hx-ct">Sales by channel this month</h2>
-        <div class="hx-donutbox" data-draw="donut" data-source="canyon_sales_monthly"></div>
-        <ul class="hx-leg" data-draw="chanleg" data-source="canyon_sales_monthly"></ul>
-      </div>
-      <div class="hx-card" id="owed" data-embeddable>
-        <h2 class="hx-ct">Stores that owe us</h2>
-        <ul class="hx-rows" data-draw="owedrows" data-source="canyon_owed"></ul>
-        <div class="hx-total"><span>Total</span><b data-draw="owed" data-source="owed_total">—</b></div>
-      </div>
-    </div>
-  </section>
-
-  <h2 class="hx-sec">CET Sandbox</h2>
-  <section id="cet" class="hx-cols">
-    <div class="hx-col">
-      <div class="hx-card" id="cet-links" data-embeddable>
-        <h2 class="hx-ct">Open</h2>
-        <ul class="hx-rows" data-draw="projorg" data-org="CET Sandbox" data-source="projects"></ul>
-      </div>
-    </div>
-    <div class="hx-col"></div>
-  </section>
+  <h2 class="hx-h">Projects</h2>
+  <div class="hx-covers" id="projects">
+    <a class="hx-cover canyon" data-name="canyon bites operating" href="https://canyon-bites-shared.vercel.app" target="_blank" rel="noopener" aria-label="Canyon Bites">
+      <span class="bg"><img src="/_blob/601a752abdad90f835ada3ea3aadab0b" alt=""></span>
+      <span class="chip"><span data-draw="cash" data-source="cash_total">—</span> cash · <span data-draw="salesmonth" data-source="sales_month">—</span> sold this month</span>
+    </a>
+    <details class="hx-cover cet" data-name="cet sandbox events job board skills solicitations">
+      <summary aria-label="CET Sandbox sites"><span class="bg"><img src="/_blob/89d430af596acc4f28480774ceb6b844" alt=""></span><span class="chip">CET Sandbox · <span data-draw="cetcount" data-source="projects">—</span></span></summary>
+      <div class="hx-menu"><ul class="hx-rows" data-draw="cetlinks" data-source="projects"></ul></div>
+    </details>
+    <a class="hx-cover learning" data-name="learning lessons" href="https://claude.ai/artifact/NNbSBYePWLATDxsb8BTAZ8" target="_blank" rel="noopener">
+      <span class="bg"><svg aria-hidden="true" viewBox="0 0 320 200" preserveAspectRatio="xMaxYMid meet"><circle cx="270" cy="44" r="26" fill="#F5B700"></circle><g transform="rotate(-28 210 110)"><path d="M150 110 Q210 50 270 110 Q210 170 150 110 Z" fill="#4E9A5E"></path><path d="M156 110 H264 M190 110 L176 92 M190 110 L176 128 M220 110 L206 88 M220 110 L206 132 M248 110 L238 94 M248 110 L238 126" stroke="#2C6B3B" stroke-width="3" fill="none" stroke-linecap="round"></path></g><g transform="rotate(24 270 150)"><path d="M236 150 Q270 118 304 150 Q270 182 236 150 Z" fill="#E08A2E"></path></g></svg></span>
+      <span class="t">Learning</span>
+    </a>
+    <a class="hx-cover brain" data-name="brain" href="https://github.com/emdan310/emmett-brain" target="_blank" rel="noopener">
+      <span class="bg"><svg aria-hidden="true" viewBox="0 0 320 200" preserveAspectRatio="xMaxYMid meet"><g stroke="#4A4E58" stroke-width="3" fill="none" stroke-linecap="round"><path d="M232 196 V150 M232 150 L186 112 M232 150 L278 112 M186 112 L160 70 M186 112 L206 66 M278 112 L258 66 M278 112 L300 70 M206 66 L196 28 M258 66 L270 26"></path></g><g fill="#16181D" stroke="#8A8F9A" stroke-width="3"><circle cx="232" cy="150" r="10"></circle><circle cx="186" cy="112" r="9"></circle><circle cx="278" cy="112" r="9"></circle><circle cx="160" cy="70" r="7"></circle><circle cx="300" cy="70" r="7"></circle></g><g fill="#F5B700"><circle cx="206" cy="66" r="9"></circle><circle cx="258" cy="66" r="9"></circle><circle cx="196" cy="28" r="7"></circle><circle cx="270" cy="26" r="11"></circle></g></svg></span>
+      <span class="t">Brain</span>
+    </a>
+  </div>
+  <p class="hx-note" id="no-match" hidden>No project matches that.</p>
 </div>
 
 <script>
@@ -158,11 +111,6 @@ dash.loader('canyon_sales_monthly', { description: 'Rows from the SQL answer; sa
   if (!m) throw new Error(String(answer).slice(0, 300));
   return JSON.parse(m[1]).map((r) => ({ month: r.month, channel: r.channel, net_sales: Number(r.net_sales) }));
 }});
-dash.loader('canyon_owed', { description: 'Rows from the SQL answer; amount as a number.', fn: ({ answer }) => {
-  const m = typeof answer === 'string' && answer.match(/^<untrusted-data-[^>]+>\n([\s\S]*)\n<\/untrusted-data-/m);
-  if (!m) throw new Error(String(answer).slice(0, 300));
-  return JSON.parse(m[1]).map((r) => ({ id: r.id, who: r.who, description: r.description, amount: Number(r.amount), issued_on: r.issued_on, due_on: r.due_on, state: r.state }));
-}});
 dash.loader('cal_upcoming', { description: 'One row per event: day, time, title, place, link.', fn: ({ answer }) => {
   const evs = (answer && answer.events) || [];
   return { columns: ['id', 'day', 'time', 'title', 'location', 'link'], rows: evs.filter((e) => e.status !== 'cancelled').map((e) => {
@@ -171,155 +119,81 @@ dash.loader('cal_upcoming', { description: 'One row per event: day, time, title,
   }) };
 }});
 dash.loader('news', { description: 'The file\'s rows and note.', fn: ({ answer }) => ({ data: answer.rows, columns: ['topic', 'headline', 'source', 'url'], meta: answer.meta }) });
-
 dash.loader('market', { description: 'One row per symbol from the batch of quotes.', fn: ({ answer }) => {
   const res = (answer && answer.data && answer.data.results) || [];
   if (!res.length) throw new Error((answer && answer.error) || 'No quotes came back');
   return { columns: ['symbol', 'name', 'price', 'change', 'percent_change', 'is_open'], rows: res.map((r) => { const q = (r.response && r.response.data) || {}; return { symbol: q.symbol || '', name: q.name || '', price: Number(q.close), change: Number(q.change), percent_change: Number(q.percent_change), is_open: !!q.is_market_open }; }).filter((r) => r.symbol) };
 }});
 dash.calc('cash_total', { inputs: ['canyon_balances'], title: 'Canyon cash, all accounts', description: 'Sum of every account balance.', fn: (balances) => d3.sum(balances, (r) => r.balance) });
-dash.calc('owed_total', { inputs: ['canyon_owed'], title: 'Owed by stores', description: 'Sum of unpaid amounts stores owe.', fn: (owed) => d3.sum(owed, (r) => r.amount) });
-dash.calc('sales_month', { inputs: ['canyon_sales_monthly'], title: 'Sales this month', description: 'This month\'s sales, all channels.', fn: (sales) => { const last = d3.max(sales, (r) => r.month); return d3.sum(sales.filter((r) => r.month === last), (r) => r.net_sales); } });
-dash.calc('channel_month', { inputs: ['canyon_sales_monthly'], title: 'Sales by channel this month', description: 'This month\'s sales per channel and its share.', fn: (sales) => { const last = d3.max(sales, (r) => r.month); const rows = sales.filter((r) => r.month === last); const tot = d3.sum(rows, (r) => r.net_sales) || 1; return rows.map((r) => ({ channel: r.channel, net_sales: r.net_sales, share: Math.round(100 * r.net_sales / tot) })); } });
+dash.calc('sales_month', { inputs: ['canyon_sales_monthly'], title: 'Canyon sales this month', description: 'This month\'s sales, all channels.', fn: (sales) => { const last = d3.max(sales, (r) => r.month); return d3.sum(sales.filter((r) => r.month === last), (r) => r.net_sales); } });
 </script>
 
 <script>
-const money = (v) => '$' + d3.format(',.0f')(v);
-const money2 = (v) => '$' + d3.format(',.2f')(v);
+const kmoney = (v) => v >= 1000 ? '$' + d3.format('.2~s')(v).replace('k', 'K') : '$' + d3.format(',.0f')(v);
 const parseDay = d3.utcParse('%Y-%m-%d');
 const safeUrl = (u) => (typeof u === 'string' && /^https?:\/\//.test(u)) ? u : null;
 const time12 = (t) => { if (!/^\d\d:\d\d$/.test(t)) return t; let [h, m] = t.split(':').map(Number); const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return h + (m ? ':' + String(m).padStart(2, '0') : '') + ap; };
 const node = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const mark = (e, src, field, where) => { e.dataset.source = src; e.dataset.field = field; if (where != null) e.dataset.where = where; return e; };
-const CHAN = { farmers_market: 'Farmers markets', dtc: 'Online (Shopify)', wholesale: 'Stores' };
-const LOGO = { 'Canyon Bites': '/_blob/601a752abdad90f835ada3ea3aadab0b', 'CET Sandbox': '/_blob/89d430af596acc4f28480774ceb6b844' };
-const ICO = { people: ['teal', '👥'], learning: ['green', '🌿'], brain: ['dark', 'B'], 'cet-skills': ['dark', '⚙'] };
+const stateText = (d, what) => d.status === 'error' ? what + ' didn’t load.' : '—';
 function rowEl(icon, name, meta, amt, href) {
   const li = node('li'); const wrap = href ? node('a', 'row') : li;
   if (href) { wrap.href = href; wrap.target = '_blank'; wrap.rel = 'noopener'; }
   const mid = node('div'); mid.append(name, node('div', 'hx-meta', meta));
-  wrap.append(icon, mid, amt || node('span', 'hx-arrow', href ? '↗' : ''));
+  if (icon) wrap.append(icon); wrap.append(mid, amt || node('span', 'hx-arrow', href ? '↗' : ''));
   if (href) li.append(wrap); return li;
 }
-const empty = (el, text) => el.replaceChildren(node('p', 'hx-empty', text));
-const stateText = (d, what) => d.status === 'error' ? what + ' didn’t load.' : '—';
 
-function single(name, id, fmt) {
-  dash.draw(name, (el) => { const d = dash.data(id); el.textContent = (d.status === 'ok' && d.data != null) ? fmt(d.data) : (d.status === 'error' ? 'Didn’t load' : '—'); });
-}
-single('cash', 'cash_total', money);
-single('owed', 'owed_total', money);
-single('salesmonth', 'sales_month', money);
-dash.draw('monthrange', (el) => { el.textContent = d3.timeFormat('%b 1 to today')(new Date()); });
-
-const balColor = (i) => dash.colors[i % dash.colors.length];
-const nonzero = (d) => d.data.filter((r) => r.balance !== 0);
-dash.draw('seg', (el) => {
-  const d = dash.data('canyon_balances'); if (d.status !== 'ok') { el.replaceChildren(); return; }
-  const rows = nonzero(d); const tot = d3.sum(rows, (r) => Math.abs(r.balance)) || 1;
-  el.replaceChildren(...rows.map((r, i) => { const s = node('i'); s.style.flex = String(Math.abs(r.balance) / tot); s.style.background = balColor(i); return s; }));
-});
-dash.draw('balleg', (el) => {
-  const d = dash.data('canyon_balances'); if (d.status !== 'ok') { el.replaceChildren(node('li', null, stateText(d, 'Balances'))); return; }
-  const rows = nonzero(d); const tot = d3.sum(rows, (r) => r.balance) || 1;
-  el.replaceChildren(...rows.map((r, i) => {
-    const li = node('li'); const dot = node('span', 'hx-dot'); dot.style.background = balColor(i);
-    const n = node('span', null, r.name); n.append(node('em', null, Math.round(100 * r.balance / tot) + '%'));
-    li.append(dot, n, mark(node('span', null, money2(r.balance)), 'canyon_balances', 'balance', 'name=' + encodeURIComponent(r.name)));
-    return li;
-  }));
-});
-
-dash.draw('bars', (el) => {
-  const d = dash.data('canyon_sales_monthly');
-  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Sales didn’t load.' : ''; return; }
-  const months = Array.from(new Set(d.data.map((r) => r.month))).sort();
-  const rows = months.map((m) => ({ month: m, total: d3.sum(d.data.filter((r) => r.month === m), (r) => r.net_sales) }));
-  const W = Math.max(el.clientWidth, 220), H = 150, B = 22;
-  const x = d3.scaleBand().domain(months).range([0, W]).padding(0.35);
-  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.total) || 1]).range([H - B, 6]);
-  const last = months[months.length - 1];
-  const svg = d3.create('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Canyon sales per month, last 6 months');
-  const tip = node('div', 'hx-tip'); tip.hidden = true;
-  svg.selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.month)).attr('width', x.bandwidth()).attr('y', (r) => y(r.total)).attr('height', (r) => Math.max(2, y(0) - y(r.total))).attr('rx', 3)
-    .style('fill', (r) => r.month === last ? dash.colors[0] : 'var(--cds-chart-muted)')
-    .on('pointermove', (ev, r) => { tip.hidden = false; tip.textContent = d3.utcFormat('%B')(d3.utcParse('%Y-%m')(r.month)) + ': ' + money(r.total); const b = el.getBoundingClientRect(); tip.style.left = Math.min(Math.max(ev.clientX - b.left - 40, 0), W - 140) + 'px'; tip.style.top = (ev.clientY - b.top - 36) + 'px'; })
-    .on('pointerleave', () => { tip.hidden = true; });
-  svg.selectAll('text').data(rows).join('text').attr('x', (r) => x(r.month) + x.bandwidth() / 2).attr('y', H - 4).attr('text-anchor', 'middle').text((r) => d3.utcFormat('%b')(d3.utcParse('%Y-%m')(r.month)));
-  el.replaceChildren(svg.node(), tip);
-});
-
-dash.draw('donut', (el) => {
-  const d = dash.data('channel_month'); const tot = dash.data('sales_month');
-  if (d.status !== 'ok' || !d.data) { el.textContent = d.status === 'error' ? 'Sales didn’t load.' : ''; return; }
-  const S = 220, R = S / 2 - 12;
-  const svg = d3.create('svg').attr('width', S).attr('height', S).attr('role', 'img').attr('aria-label', 'This month\'s sales split by channel');
-  const g = svg.append('g').attr('transform', `translate(${S / 2},${S / 2})`);
-  const arcs = d3.pie().value((r) => r.net_sales).sort(null).padAngle(0.06)(d.data);
-  g.selectAll('path').data(arcs).join('path').attr('d', d3.arc().innerRadius(R - 18).outerRadius(R).cornerRadius(9)).style('fill', (a, i) => dash.colors[i % dash.colors.length]);
-  g.append('text').attr('text-anchor', 'middle').attr('dy', '0.1em').style('font-size', '28px').style('fill', 'var(--color-fg)').text(tot.status === 'ok' ? money(tot.data) : '—');
-  g.append('text').attr('text-anchor', 'middle').attr('dy', '1.9em').style('font-size', '14px').style('fill', 'var(--cds-text-secondary)').text('Total');
-  el.replaceChildren(svg.node());
-});
-dash.draw('chanleg', (el) => {
-  const d = dash.data('channel_month'); if (d.status !== 'ok' || !d.data) { el.replaceChildren(); return; }
-  el.replaceChildren(...d.data.map((r, i) => {
-    const li = node('li'); const dot = node('span', 'hx-dot'); dot.style.background = dash.colors[i % dash.colors.length];
-    const n = node('span', null, CHAN[r.channel] || r.channel); n.append(mark(node('em', null, r.share + '%'), 'channel_month', 'share', 'channel=' + r.channel));
-    li.append(dot, n, mark(node('span', null, money(r.net_sales)), 'channel_month', 'net_sales', 'channel=' + r.channel)); return li;
-  }));
-});
+dash.draw('cash', (el) => { const d = dash.data('cash_total'); el.textContent = d.status === 'ok' && d.data != null ? kmoney(d.data) : '—'; });
+dash.draw('salesmonth', (el) => { const d = dash.data('sales_month'); el.textContent = d.status === 'ok' && d.data != null ? kmoney(d.data) : '—'; });
 
 dash.draw('cal', (el) => {
   const d = dash.data('cal_upcoming');
   if (d.status !== 'ok') { el.replaceChildren(node('li', 'hx-meta', stateText(d, 'Calendar'))); return; }
-  if (!d.data.length) { empty(el, 'Nothing on the calendar in the next 7 days.'); return; }
-  el.replaceChildren(...d.data.slice(0, 6).map((r, i) => {
+  if (!d.data.length) { el.replaceChildren(node('li', 'hx-meta', 'Nothing in the next 7 days.')); return; }
+  el.replaceChildren(...d.data.slice(0, 5).map((r, i) => {
     const dt = r.day ? parseDay(r.day) : null; const tile = node('div', 'hx-date');
     tile.append(node('b', null, dt ? d3.utcFormat('%b')(dt).toUpperCase() : ''), node('span', null, dt ? d3.utcFormat('%-d')(dt) : ''));
-    return rowEl(tile, mark(node('div', 'hx-name', r.title), 'cal_upcoming', 'title', null), (dt ? d3.utcFormat('%A')(dt) + ' · ' : '') + time12(r.time) + (r.location ? ' · ' + r.location : ''), null, safeUrl(r.link));
-  }).map((li, i) => { li.querySelector('[data-source]').dataset.row = String(i); return li; }));
+    const n = node('div', 'hx-name', r.title); n.dataset.source = 'cal_upcoming'; n.dataset.field = 'title'; n.dataset.row = String(i);
+    return rowEl(tile, n, (dt ? d3.utcFormat('%A')(dt) + ' · ' : '') + time12(r.time) + (r.location ? ' · ' + r.location : ''), null, safeUrl(r.link));
+  }));
+});
+
+const LABEL = { SPY: 'S&P 500', QQQ: 'Nasdaq 100', DIA: 'Dow', CRWV: 'CoreWeave', IRDM: 'Iridium', 'BTC/USD': 'Bitcoin' };
+dash.draw('mktstate', (el) => { const d = dash.data('market'); const s = d.status === 'ok' ? d.data.find((r) => r.symbol === 'SPY') : null; el.textContent = s ? (s.is_open ? 'open now' : 'closed') : ''; });
+dash.draw('market', (el) => {
+  const d = dash.data('market'); if (d.status !== 'ok') { el.replaceChildren(node('li', 'hx-meta', stateText(d, 'Markets'))); return; }
+  el.replaceChildren(...d.data.map((r) => {
+    const w = 'symbol=' + encodeURIComponent(r.symbol); const up = r.percent_change >= 0;
+    const amt = node('div', 'hx-amt'); amt.append(mark(node('div', null, r.price >= 1000 ? d3.format(',.0f')(r.price) : d3.format(',.2f')(r.price)), 'market', 'price', w));
+    amt.append(mark(node('div', 'hx-chg' + (up ? '' : ' down'), (up ? '+' : '') + d3.format('.2f')(r.percent_change) + '%'), 'market', 'percent_change', w));
+    return rowEl(node('div', 'hx-ico', r.symbol.replace('/USD', '')), mark(node('div', 'hx-name', LABEL[r.symbol] || r.name), 'market', 'symbol', w), r.symbol, amt, null);
+  }));
 });
 
 dash.draw('news', (el) => {
   const d = dash.data('news'); if (d.status !== 'ok') { el.replaceChildren(node('li', 'hx-meta', stateText(d, 'News'))); return; }
   const seen = new Set(); const picks = [];
   d.data.forEach((r, i) => { if (!seen.has(r.topic)) { seen.add(r.topic); picks.push([r, i]); } });
-  const ic = { 'AI': '✦', 'Defense tech': '◆', 'Snacks & CPG': '●' };
-  el.replaceChildren(...picks.map(([r, i]) => { const n = node('div', 'hx-name', r.headline); n.dataset.source = 'news'; n.dataset.field = 'headline'; n.dataset.row = String(i); return rowEl(node('div', 'hx-ico gray', ic[r.topic] || '•'), n, r.topic + ' · ' + r.source, null, safeUrl(r.url)); }));
+  el.replaceChildren(...picks.map(([r, i]) => { const n = node('div', 'hx-name', r.headline); n.dataset.source = 'news'; n.dataset.field = 'headline'; n.dataset.row = String(i); return rowEl(null, n, r.topic + ' · ' + r.source, null, safeUrl(r.url)); }));
+  el.querySelectorAll('li').forEach((li) => { li.style.gridTemplateColumns = 'minmax(0,1fr) auto'; });
 });
 
-function projIcon(r) {
-  if (ICO[r.id]) { const [k, t] = ICO[r.id]; return node('div', 'hx-ico ' + k, t); }
-  const ico = node('div', 'hx-ico'); if (LOGO[r.org]) { const im = node('img'); im.src = LOGO[r.org]; im.alt = ''; ico.append(im); } else ico.textContent = (r.name || '?')[0];
-  return ico;
-}
-const projRows = (rows) => rows.map((r) => { const u = safeUrl(r.url); return rowEl(projIcon(r), mark(node('div', 'hx-name', r.name), 'projects', 'name', 'id=' + encodeURIComponent(r.id)), (r.what ? r.what + ' · ' : '') + (u ? u.replace(/^https?:\/\//, '').replace(/\/$/, '') : ''), null, u); });
-const sorted = (d, org) => d.data.filter((r) => r.org === org).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
-dash.draw('projorg', (el) => { const d = dash.data('projects'); if (d.status !== 'ok') { el.replaceChildren(node('li', 'hx-meta', stateText(d, 'Projects'))); return; } el.replaceChildren(...projRows(sorted(d, el.dataset.org))); });
-
-
-const LABEL = { SPY: 'S&P 500', QQQ: 'Nasdaq 100', DIA: 'Dow', CRWV: 'CoreWeave', IRDM: 'Iridium', 'BTC/USD': 'Bitcoin' };
-dash.draw('mktstate', (el) => { const d = dash.data('market'); const stock = d.status === 'ok' ? d.data.find((r) => r.symbol === 'SPY') : null; el.textContent = stock ? (stock.is_open ? 'market open' : 'market closed') : ''; });
-dash.draw('market', (el) => {
-  const d = dash.data('market'); if (d.status !== 'ok') { el.replaceChildren(node('li', 'hx-meta', stateText(d, 'Markets'))); return; }
-  el.replaceChildren(...d.data.map((r) => {
-    const w = 'symbol=' + encodeURIComponent(r.symbol); const up = r.percent_change >= 0;
-    const amt = node('div', 'hx-amt'); amt.append(mark(node('div', null, r.price >= 1000 ? d3.format(',.0f')(r.price) : d3.format(',.2f')(r.price)), 'market', 'price', w));
-    const ch = mark(node('div', 'hx-chg ' + (up ? 'up' : 'down'), (up ? '+' : '') + d3.format('.2f')(r.percent_change) + '%'), 'market', 'percent_change', w); amt.append(ch);
-    return rowEl(node('div', 'hx-ico gray hx-tk', r.symbol.replace('/USD', '')), mark(node('div', 'hx-name', LABEL[r.symbol] || r.name), 'market', 'symbol', w), r.symbol + (r.symbol in LABEL && LABEL[r.symbol] !== r.name ? ' · ' + r.name : ''), amt, null);
-  }));
-});
-dash.draw('owedrows', (el) => {
-  const d = dash.data('canyon_owed'); if (d.status !== 'ok') { el.replaceChildren(node('li', 'hx-meta', stateText(d, 'Dues'))); return; }
-  if (!d.data.length) { empty(el, 'No store owes us right now.'); return; }
-  el.replaceChildren(...d.data.map((r) => { const dt = r.issued_on ? parseDay(r.issued_on) : null; const tile = node('div', 'hx-date'); tile.append(node('b', null, dt ? d3.utcFormat('%b')(dt).toUpperCase() : ''), node('span', null, dt ? d3.utcFormat('%-d')(dt) : '')); const w = 'id=' + encodeURIComponent(r.id); return rowEl(tile, mark(node('div', 'hx-name', r.who), 'canyon_owed', 'who', w), r.description || '', mark(node('span', 'hx-amt', money2(r.amount)), 'canyon_owed', 'amount', w), null); }));
+const cetRows = (d) => d.data.filter((r) => r.org === 'CET Sandbox').sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+dash.draw('cetcount', (el) => { const d = dash.data('projects'); el.textContent = d.status === 'ok' ? cetRows(d).length + ' sites' : '—'; });
+dash.draw('cetlinks', (el) => {
+  const d = dash.data('projects'); if (d.status !== 'ok') { el.replaceChildren(node('li', 'hx-meta', stateText(d, 'Sites'))); return; }
+  el.replaceChildren(...cetRows(d).map((r) => { const u = safeUrl(r.url); return rowEl(null, mark(node('div', 'hx-name', r.name), 'projects', 'name', 'id=' + encodeURIComponent(r.id)), r.what || '', null, u); }));
 });
 </script>
 
 <script>
-</script>
-<script>
+document.querySelectorAll('#hx-search').forEach((inp) => inp.addEventListener('input', () => {
+  const q = inp.value.trim().toLowerCase(); let shown = 0;
+  document.querySelectorAll('.hx-cover').forEach((c) => { const hit = !q || (c.dataset.name || '').includes(q); c.hidden = !hit; if (hit) shown++; });
+  document.querySelectorAll('#no-match').forEach((p) => { p.hidden = shown > 0; });
+}));
+document.addEventListener('click', (ev) => { document.querySelectorAll('details.hx-cover[open]').forEach((dt) => { if (!dt.contains(ev.target)) dt.open = false; }); });
 document.querySelectorAll('#people-embed').forEach((el) => {
   claude.use('embed').then((embed) => embed && embed.render && embed.render(el, { server: 'Artifacts', tool: 'render_artifact', input: { slug: 'https://claude.ai/artifact/RHXSDK9g4ugTCjGewD8MU5' }, theme: 'light' })).catch(() => {});
 });

@@ -1,15 +1,10 @@
 # Emmett's Hub (dashboard)
 
-The new Hub, built as a Claude dashboard: https://claude.ai/artifact/5JAYgUH1QgEtvdLZ3KgZT9
+Live: https://claude.ai/artifact/5JAYgUH1QgEtvdLZ3KgZT9
 
-One page: Personal first, then Canyon Bites, then CET Sandbox. Clean white cards.
+One page, personal first:
+- Coming up (Google Calendar, live) · Markets (Twelve Data via Composio, live) · Contacts (People tracker, embedded) · News (`news.json` snapshot)
+- Projects as cover cards: Canyon Bites (opens Canyon OS; card shows cash + this month's sales, live from Canyon OS), CET Sandbox (opens a list of its live sites), Learning, Brain.
 
-- **Coming up**: Google Calendar, next 7 days (live).
-- **Canyon money**: balances, monthly sales by channel, stores that owe us. Live from Canyon OS (Supabase project "canyon ops").
-- **News**: `news.json`, a snapshot of picked headlines.
-- **Projects**: one link per live site, grouped by org. Saved on the page (`projects/` is the starting set).
-- **Contacts**: people added on the page.
-
-The live artifact is the working copy; this folder is the saved version. `index.html` is the page, `datasets/` says where each number comes from.
-
-Later: the brain writes project status and contacts into the page's saved rows.
+Built to the design notes in emmett-brain `brain/07-how-emmett-works.md`.
+The live artifact is the working copy; this folder is the saved version.
