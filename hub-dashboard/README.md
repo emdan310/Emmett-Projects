@@ -2,7 +2,7 @@
 
 The new Hub, built as a Claude dashboard: https://claude.ai/artifact/5JAYgUH1QgEtvdLZ3KgZT9
 
-Tabs: Home · Canyon Bites · CET Sandbox · Personal.
+One page: Personal first, then Canyon Bites, then CET Sandbox. Clean white cards.
 
 - **Coming up**: Google Calendar, next 7 days (live).
 - **Canyon money**: balances, monthly sales by channel, stores that owe us. Live from Canyon OS (Supabase project "canyon ops").

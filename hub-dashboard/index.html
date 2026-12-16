@@ -1,198 +1,152 @@
 <meta name="dash-one-writer">
-<meta name="dash-form" content="freeform">
+<meta name="dash-form" content="dashboard">
 <style>
-.hub { display: flex; flex-direction: column; gap: var(--cds-gap-lg); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
-.hub-head h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-xs); }
-.hub-take { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); line-height: 1.5; }
-.hub-tabs { display: flex; gap: var(--cds-gap-xs); flex-wrap: wrap; border-bottom: 1px solid var(--color-border-line); }
-.hub-tab { background: none; border: 0; border-bottom: 2px solid transparent; padding: var(--cds-pad-sm) var(--cds-pad-md); font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg-muted); cursor: pointer; margin-bottom: -1px; }
-.hub-tab[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
-.hub-sec { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
-.hub-grid { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-.hub-tiles { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
-.hub-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
-.hub-card h2 { margin: 0; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
-.hub-card h3 { margin: 0; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
-.hub-sub { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
-.hub-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; min-height: 1.2em; }
-.hub-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.hub-list li { padding: var(--cds-pad-sm) 0; border-top: 1px solid var(--color-border-line); display: flex; flex-direction: column; gap: 2px; }
-.hub-list li:first-child { border-top: 0; }
-.hub-list a { color: var(--color-fg); text-decoration: none; font-weight: var(--cds-font-weight-medium); }
-.hub-list a:hover { text-decoration: underline; }
-.hub-meta { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
-.hub-day { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .04em; padding-top: var(--cds-pad-sm); }
-.hub-links { display: grid; gap: var(--cds-gap-sm); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-.hub-link { display: flex; flex-direction: column; gap: 4px; padding: var(--cds-pad-md); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); text-decoration: none; min-height: 72px; }
-.hub-link:hover { border-color: var(--color-fg-muted); }
-.hub-link b { font-weight: var(--cds-font-weight-medium); }
-.hub-link span { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
-.hub-tablewrap { overflow-x: auto; }
-.hub-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
-.hub-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
-.hub-table td { padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
-.hub-table .num { text-align: right; }
-.hub-form { display: grid; gap: var(--cds-gap-sm); grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: end; }
-.hub-form label { display: flex; flex-direction: column; gap: 4px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.hub-form input { font: inherit; font-size: var(--cds-font-size-body); padding: 6px 8px; border: 1px solid var(--color-border-line); border-radius: 6px; background: var(--color-bg); color: var(--color-fg); min-width: 0; }
-.hub-btn { font: inherit; font-size: var(--cds-font-size-body); padding: 7px 14px; border-radius: 6px; border: 1px solid var(--color-fg); background: var(--color-fg); color: var(--color-bg); cursor: pointer; }
-.hub-chart { position: relative; min-height: 220px; }
-.hub-chart svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
-.hub-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: 6px; padding: 6px 8px; font-size: var(--cds-font-size-caption); white-space: nowrap; }
-.hub-legend { display: flex; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.hub-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
-.hub-warn { color: var(--color-warn); }
-.hub-note { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.hx { --mute: var(--color-fg-muted); --line: var(--color-border-line); font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: 20px; max-width: 1180px; margin: 0 auto; }
+.hx a { color: inherit; text-decoration: none; }
+.hx-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.hx-title { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; }
+.hx-sec { margin: 12px 0 -4px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.hx-add summary { cursor: pointer; font-size: 14px; color: var(--mute); }
+.hx-add[open] summary { margin-bottom: 10px; }
+.hx-tabs { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: color-mix(in srgb, var(--color-fg) 6%, transparent); margin-left: auto; flex-wrap: wrap; }
+.hx-tab { border: 0; background: none; font: inherit; font-size: 14px; color: var(--mute); padding: 6px 14px; border-radius: 8px; cursor: pointer; }
+.hx-tab[aria-selected="true"] { background: var(--color-panel); color: var(--color-fg); box-shadow: 0 1px 2px rgba(0,0,0,.08); font-weight: 500; }
+.hx-cols { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.hx-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+@media (max-width: 760px) { .hx-cols { grid-template-columns: minmax(0, 1fr); } .hx-sec { margin: 12px 0 -4px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.hx-add summary { cursor: pointer; font-size: 14px; color: var(--mute); }
+.hx-add[open] summary { margin-bottom: 10px; }
+.hx-tabs { margin-left: 0; } }
+.hx-card { background: var(--color-panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.hx-ct { margin: 0; font-size: 17px; font-weight: 500; }
+.hx-big { font-size: 44px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.hx-sub { margin: -6px 0 0; font-size: 14px; color: var(--mute); }
+.hx-pill { align-self: flex-start; font-size: 14px; padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--color-ok) 14%, transparent); color: var(--color-ok); }
+.hx-pill.warn { background: color-mix(in srgb, var(--color-warn) 16%, transparent); color: var(--color-warn); }
+.hx-seg { display: flex; gap: 3px; height: 10px; }
+.hx-seg i { display: block; height: 100%; border-radius: 999px; min-width: 6px; }
+.hx-leg { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.hx-leg li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 12px; align-items: center; font-size: 16px; font-variant-numeric: tabular-nums; }
+.hx-dot { width: 14px; height: 14px; border-radius: 50%; }
+.hx-leg em { font-style: normal; color: var(--mute); margin-left: 6px; }
+.hx-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.hx-rows li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.hx-rows li:first-child { border-top: 0; padding-top: 2px; }
+.hx-rows a.row { display: contents; }
+.hx-ico { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; background: #fff; font-size: 18px; font-weight: 600; color: #16181D; }
+.hx-ico img { width: 80%; height: auto; }
+.hx-ico.dark { background: #16181D; color: #F5B700; border-color: #16181D; }
+.hx-ico.teal { background: #0E6B5C; color: #fff; border-color: #0E6B5C; }
+.hx-ico.green { background: #1F4D2E; color: #fff; border-color: #1F4D2E; }
+.hx-ico.gray { background: color-mix(in srgb, var(--color-fg) 6%, transparent); color: var(--mute); border-color: transparent; }
+.hx-date { width: 44px; border-radius: 8px; border: 1px solid var(--line); overflow: hidden; text-align: center; background: #fff; color: #16181D; }
+.hx-date b { display: block; background: #C2412D; color: #fff; font-size: 10px; font-weight: 600; letter-spacing: .04em; padding: 2px 0; }
+.hx-date span { display: block; font-size: 17px; padding: 3px 0 4px; }
+.hx-name { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hx-meta { font-size: 14px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.hx-amt { font-size: 16px; font-variant-numeric: tabular-nums; text-align: right; }
+.hx-arrow { color: var(--mute); font-size: 18px; }
+.hx-group { font-size: 14px; color: var(--mute); padding: 14px 0 2px; }
+.hx-group:first-child { padding-top: 0; }
+.hx-total { display: flex; justify-content: space-between; font-size: 16px; color: var(--mute); border-top: 1px solid var(--line); padding-top: 14px; font-variant-numeric: tabular-nums; }
+.hx-total b { color: var(--color-fg); font-weight: 400; }
+.hx-chart { position: relative; min-height: 150px; }
+.hx-chart svg text { fill: var(--cds-text-secondary); font-size: 13px; }
+.hx-donutbox { background: color-mix(in srgb, var(--color-fg) 4%, transparent); border-radius: 14px; position: relative; min-height: 240px; display: grid; place-items: center; }
+.hx-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: 8px; padding: 6px 9px; font-size: 13px; white-space: nowrap; }
+.hx-empty { margin: 0; font-size: 15px; color: var(--mute); }
+.hx-form { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); align-items: end; }
+.hx-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--mute); }
+.hx-form input { font: inherit; font-size: 15px; height: 38px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--color-bg); color: var(--color-fg); min-width: 0; box-sizing: border-box; }
+.hx-btn { height: 38px; padding: 0 16px; border-radius: 10px; border: 0; background: var(--color-fg); color: var(--color-bg); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.hx-warn { margin: 0; font-size: 13px; color: var(--color-bad); }
 </style>
 
-<div class="hub">
-  <header class="hub-head" id="top">
-    <h1>Emmett's Hub</h1>
-    <p class="hub-take">Canyon has <b data-draw="cash" data-source="cash_total" class="dash-skeleton">—</b> across its accounts and <b data-draw="owed" data-source="owed_total" class="dash-skeleton">—</b> owed by stores. You have <b data-draw="evcount" data-source="events_count" class="dash-skeleton">—</b> on the calendar in the next 7 days.</p>
-  </header>
+<div class="hx">
+  <div class="hx-top"><h1 class="hx-title">Emmett's Hub</h1></div>
 
-  <nav class="hub-tabs" role="tablist" aria-label="Hub sections">
-    <button class="hub-tab" role="tab" data-tab="home" aria-selected="true">Home</button>
-    <button class="hub-tab" role="tab" data-tab="canyon" aria-selected="false">Canyon Bites</button>
-    <button class="hub-tab" role="tab" data-tab="cet" aria-selected="false">CET Sandbox</button>
-    <button class="hub-tab" role="tab" data-tab="personal" aria-selected="false">Personal</button>
-  </nav>
-
-  <!-- HOME -->
-  <section class="hub-sec" id="home" data-tabpanel="home">
-    <div class="hub-tiles">
-      <div class="hub-card" id="tile-cash" data-embeddable>
-        <h3>Canyon cash</h3>
-        <div class="hub-big"><span data-draw="cash" data-source="cash_total" class="dash-skeleton">—</span></div>
-        <p class="hub-sub">Bank, cash box and processors, now</p>
+  <h2 class="hx-sec">Personal</h2>
+  <section id="personal" class="hx-cols">
+    <div class="hx-col">
+      <div class="hx-card" id="upcoming" data-embeddable>
+        <h2 class="hx-ct">Coming up</h2>
+        <ul class="hx-rows" data-draw="cal" data-source="cal_upcoming"></ul>
       </div>
-      <div class="hub-card" id="tile-sales" data-embeddable>
-        <h3>Canyon sales this month</h3>
-        <div class="hub-big"><span data-draw="salesmonth" data-source="sales_month" class="dash-skeleton">—</span></div>
-        <p class="hub-sub">Markets and online, after discounts</p>
-      </div>
-      <div class="hub-card" id="tile-owed" data-embeddable>
-        <h3>Owed by stores</h3>
-        <div class="hub-big"><span data-draw="owed" data-source="owed_total" class="dash-skeleton">—</span></div>
-        <p class="hub-sub">Unpaid wholesale drop-offs</p>
+      <div class="hx-card" id="news" data-embeddable>
+        <h2 class="hx-ct">News</h2>
+        <ul class="hx-rows" data-draw="news" data-source="news"></ul>
       </div>
     </div>
-
-    <div class="hub-grid">
-      <div class="hub-card" id="upcoming" data-embeddable>
-        <h2>Coming up</h2>
-        <p class="hub-sub">Your Google Calendar, next 7 days</p>
-        <ul class="hub-list dash-skeleton" data-draw="cal" data-source="cal_upcoming"></ul>
+    <div class="hx-col">
+      <div class="hx-card" id="contacts" data-embeddable>
+        <h2 class="hx-ct">Contacts</h2>
+        <ul class="hx-rows" data-draw="contacts-all" data-source="contacts"></ul>
+        <details class="hx-add"><summary>Add a person</summary>
+          <form class="hx-form" id="contact-form">
+            <label>Name<input name="cname" required></label>
+            <label>Where from<input name="corg"></label>
+            <label>Last touch<input name="ctouch" type="date" min="2020-01-01" max="2030-12-31"></label>
+            <label>Next step<input name="cnext"></label>
+            <button class="hx-btn" type="submit">Add</button>
+          </form>
+          <p class="hx-warn" id="contact-unsaved" hidden>That wasn't saved.</p>
+        </details>
       </div>
-      <div class="hub-card" id="news" data-embeddable>
-        <h2>News</h2>
-        <p class="hub-sub">AI, defense tech and snack nuts</p>
-        <ul class="hub-list dash-skeleton" data-draw="news" data-source="news"></ul>
-      </div>
-    </div>
-
-    <div class="hub-card" id="contacts-recent">
-      <h2>Contacts</h2>
-      <p class="hub-sub">People you're in touch with, newest touch first. Add and see all under Personal.</p>
-      <ul class="hub-list" data-draw="contacts-short" data-source="contacts"></ul>
-    </div>
-
-    <div class="hub-card" id="projects-glance">
-      <h2>Projects</h2>
-      <div class="hub-grid">
-        <div><h3>Canyon Bites</h3><ul class="hub-list" data-draw="projlist" data-org="Canyon Bites" data-source="projects"></ul></div>
-        <div><h3>CET Sandbox</h3><ul class="hub-list" data-draw="projlist" data-org="CET Sandbox" data-source="projects"></ul></div>
-        <div><h3>Personal</h3><ul class="hub-list" data-draw="projlist" data-org="Personal" data-source="projects"></ul></div>
+      <div class="hx-card" id="personal-projects" data-embeddable>
+        <h2 class="hx-ct">My projects</h2>
+        <ul class="hx-rows" data-draw="projorg" data-org="Personal" data-source="projects"></ul>
       </div>
     </div>
   </section>
 
-  <!-- CANYON -->
-  <section class="hub-sec" id="canyon" data-tabpanel="canyon" hidden>
-    <div class="hub-card">
-      <h2>Canyon Bites</h2>
-      <p class="hub-sub">Open the live sites</p>
-      <div class="hub-links" data-draw="projcards" data-org="Canyon Bites" data-source="projects"></div>
-    </div>
-    <div class="hub-card" id="canyon-sales" data-embeddable>
-      <h2>Sales by month</h2>
-      <p class="hub-sub">Last 6 months, after discounts</p>
-      <div class="hub-legend"><span><i style="background: var(--hub-c0)"></i>Farmers markets</span><span><i style="background: var(--hub-c1)"></i>Online (Shopify)</span></div>
-      <div class="hub-chart" data-draw="saleschart" data-source="canyon_sales_monthly"></div>
-    </div>
-    <div class="hub-grid">
-      <div class="hub-card" id="canyon-balances" data-embeddable>
-        <h2>Where the money is</h2>
-        <div class="hub-tablewrap">
-          <table class="hub-table" data-source="canyon_balances" data-row-key="name">
-            <thead><tr><th data-field="name">Account</th><th data-field="balance" class="num">Balance</th><th data-field="last_on">Last line</th></tr></thead>
-            <tbody data-draw="balances"></tbody>
-          </table>
-        </div>
+  <h2 class="hx-sec">Canyon Bites</h2>
+  <section id="canyon" class="hx-cols">
+    <div class="hx-col">
+      <div class="hx-card" id="cash" data-embeddable>
+        <h2 class="hx-ct">Cash</h2>
+        <div class="hx-big" data-draw="cash" data-source="cash_total">—</div>
+        <div class="hx-pill warn"><span data-draw="owed" data-source="owed_total">—</span> still owed by stores</div>
+        <div class="hx-seg" data-draw="seg" data-source="canyon_balances"></div>
+        <ul class="hx-leg" data-draw="balleg" data-source="canyon_balances"></ul>
       </div>
-      <div class="hub-card" id="canyon-owed" data-embeddable>
-        <h2>Stores that owe us</h2>
-        <div class="hub-tablewrap">
-          <table class="hub-table" data-source="canyon_owed" data-row-key="id">
-            <thead><tr><th data-field="who">Store</th><th data-field="amount" class="num">Amount</th><th data-field="issued_on">Since</th></tr></thead>
-            <tbody data-draw="owedrows"></tbody>
-          </table>
-        </div>
+      <div class="hx-card" id="sales" data-embeddable>
+        <h2 class="hx-ct">Sales this month</h2>
+        <div class="hx-big" data-draw="salesmonth" data-source="sales_month">—</div>
+        <p class="hx-sub" data-draw="monthrange">—</p>
+        <div class="hx-chart" data-draw="bars" data-source="canyon_sales_monthly"></div>
+      </div>
+      <div class="hx-card" id="canyon-links" data-embeddable>
+        <h2 class="hx-ct">Open</h2>
+        <ul class="hx-rows" data-draw="projorg" data-org="Canyon Bites" data-source="projects"></ul>
+      </div>
+    </div>
+    <div class="hx-col">
+      <div class="hx-card" id="channels" data-embeddable>
+        <h2 class="hx-ct">Sales by channel this month</h2>
+        <div class="hx-donutbox" data-draw="donut" data-source="canyon_sales_monthly"></div>
+        <ul class="hx-leg" data-draw="chanleg" data-source="canyon_sales_monthly"></ul>
+      </div>
+      <div class="hx-card" id="owed" data-embeddable>
+        <h2 class="hx-ct">Stores that owe us</h2>
+        <ul class="hx-rows" data-draw="owedrows" data-source="canyon_owed"></ul>
+        <div class="hx-total"><span>Total</span><b data-draw="owed" data-source="owed_total">—</b></div>
       </div>
     </div>
   </section>
 
-  <!-- CET -->
-  <section class="hub-sec" id="cet" data-tabpanel="cet" hidden>
-    <div class="hub-card">
-      <h2>CET Sandbox</h2>
-      <p class="hub-sub">Open the live sites</p>
-      <div class="hub-links" data-draw="projcards" data-org="CET Sandbox" data-source="projects"></div>
-    </div>
-  </section>
-
-  <!-- PERSONAL -->
-  <section class="hub-sec" id="personal" data-tabpanel="personal" hidden>
-    <div class="hub-card">
-      <h2>Personal</h2>
-      <div class="hub-links" data-draw="projcards" data-org="Personal" data-source="projects"></div>
-    </div>
-    <div class="hub-card" id="contacts">
-      <h2>Contacts</h2>
-      <p class="hub-sub">Who you're in touch with and what's next. Only you can add here.</p>
-      <form class="hub-form" id="contact-form">
-        <label>Name<input name="cname" required></label>
-        <label>Where from<input name="corg" placeholder="Org, school, intro"></label>
-        <label>Last touch<input name="ctouch" type="date" min="2020-01-01" max="2030-12-31"></label>
-        <label>Next step<input name="cnext"></label>
-        <button class="hub-btn" type="submit">Add person</button>
-      </form>
-      <p class="hub-note hub-warn" id="contact-unsaved" hidden>That wasn't saved.</p>
-      <div class="hub-tablewrap">
-        <table class="hub-table" data-source="contacts" data-row-key="id">
-          <thead><tr><th data-field="name">Name</th><th data-field="org">Where from</th><th data-field="last_touch">Last touch</th><th data-field="next">Next step</th></tr></thead>
-          <tbody data-draw="contactrows"></tbody>
-        </table>
+  <h2 class="hx-sec">CET Sandbox</h2>
+  <section id="cet" class="hx-cols">
+    <div class="hx-col">
+      <div class="hx-card" id="cet-links" data-embeddable>
+        <h2 class="hx-ct">Open</h2>
+        <ul class="hx-rows" data-draw="projorg" data-org="CET Sandbox" data-source="projects"></ul>
       </div>
-      <p class="hub-note" data-draw="contacts-empty"></p>
     </div>
-    <details class="hub-card" id="add-link">
-      <summary>Add a project link</summary>
-      <form class="hub-form" id="link-form">
-        <label>Org<input name="lorg" list="hub-orgs" required></label>
-        <label>Name<input name="lname" required></label>
-        <label>What it is<input name="lwhat"></label>
-        <label>Link<input name="lurl" type="url" placeholder="https://" required></label>
-        <button class="hub-btn" type="submit">Add link</button>
-      </form>
-      <datalist id="hub-orgs"><option value="Canyon Bites"></option><option value="CET Sandbox"></option><option value="Personal"></option></datalist>
-      <p class="hub-note hub-warn" id="link-unsaved" hidden>That wasn't saved.</p>
-    </details>
+    <div class="hx-col"></div>
   </section>
 </div>
 
 <script>
-// ---- loaders ----
 dash.loader('canyon_balances', { description: 'Rows from the SQL answer; balance as a number.', fn: ({ answer }) => {
   const m = typeof answer === 'string' && answer.match(/^<untrusted-data-[^>]+>\n([\s\S]*)\n<\/untrusted-data-/m);
   if (!m) throw new Error(String(answer).slice(0, 300));
@@ -217,196 +171,146 @@ dash.loader('cal_upcoming', { description: 'One row per event: day, time, title,
 }});
 dash.loader('news', { description: 'The file\'s rows and note.', fn: ({ answer }) => ({ data: answer.rows, columns: ['topic', 'headline', 'source', 'url'], meta: answer.meta }) });
 
-// ---- calcs ----
 dash.calc('cash_total', { inputs: ['canyon_balances'], title: 'Canyon cash, all accounts', description: 'Sum of every account balance.', fn: (balances) => d3.sum(balances, (r) => r.balance) });
 dash.calc('owed_total', { inputs: ['canyon_owed'], title: 'Owed by stores', description: 'Sum of unpaid amounts stores owe.', fn: (owed) => d3.sum(owed, (r) => r.amount) });
 dash.calc('sales_month', { inputs: ['canyon_sales_monthly'], title: 'Sales this month', description: 'This month\'s sales, all channels.', fn: (sales) => { const last = d3.max(sales, (r) => r.month); return d3.sum(sales.filter((r) => r.month === last), (r) => r.net_sales); } });
-dash.calc('events_count', { inputs: ['cal_upcoming'], title: 'Events in the next 7 days', description: 'Count of calendar events.', fn: (events) => events.length });
+dash.calc('channel_month', { inputs: ['canyon_sales_monthly'], title: 'Sales by channel this month', description: 'This month\'s sales per channel and its share.', fn: (sales) => { const last = d3.max(sales, (r) => r.month); const rows = sales.filter((r) => r.month === last); const tot = d3.sum(rows, (r) => r.net_sales) || 1; return rows.map((r) => ({ channel: r.channel, net_sales: r.net_sales, share: Math.round(100 * r.net_sales / tot) })); } });
 </script>
 
 <script>
 const money = (v) => '$' + d3.format(',.0f')(v);
-const fmtDay = d3.utcFormat('%a %b %-d');
+const money2 = (v) => '$' + d3.format(',.2f')(v);
 const parseDay = d3.utcParse('%Y-%m-%d');
 const safeUrl = (u) => (typeof u === 'string' && /^https?:\/\//.test(u)) ? u : null;
-const clearSkel = (el, st) => { if (st !== 'loading') el.classList.remove('dash-skeleton'); };
-function msg(el, text) { const li = document.createElement('li'); li.className = 'hub-meta'; li.textContent = text; el.replaceChildren(li); }
+const time12 = (t) => { if (!/^\d\d:\d\d$/.test(t)) return t; let [h, m] = t.split(':').map(Number); const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return h + (m ? ':' + String(m).padStart(2, '0') : '') + ap; };
+const node = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const mark = (e, src, field, where) => { e.dataset.source = src; e.dataset.field = field; if (where != null) e.dataset.where = where; return e; };
+const CHAN = { farmers_market: 'Farmers markets', dtc: 'Online (Shopify)', wholesale: 'Stores' };
+const LOGO = { 'Canyon Bites': '/_blob/601a752abdad90f835ada3ea3aadab0b', 'CET Sandbox': '/_blob/89d430af596acc4f28480774ceb6b844' };
+const ICO = { people: ['teal', '👥'], learning: ['green', '🌿'], brain: ['dark', 'B'], 'cet-skills': ['dark', '⚙'] };
+function rowEl(icon, name, meta, amt, href) {
+  const li = node('li'); const wrap = href ? node('a', 'row') : li;
+  if (href) { wrap.href = href; wrap.target = '_blank'; wrap.rel = 'noopener'; }
+  const mid = node('div'); mid.append(name, node('div', 'hx-meta', meta));
+  wrap.append(icon, mid, amt || node('span', 'hx-arrow', href ? '↗' : ''));
+  if (href) li.append(wrap); return li;
+}
+const empty = (el, text) => el.replaceChildren(node('p', 'hx-empty', text));
+const stateText = (d, what) => d.status === 'error' ? what + ' didn’t load.' : '—';
 
 function single(name, id, fmt) {
-  dash.draw(name, (el) => {
-    const d = dash.data(id); clearSkel(el, d.status);
-    if (d.status !== 'ok' || d.data == null) { el.textContent = d.status === 'error' ? 'didn’t load' : '—'; return; }
-    el.textContent = fmt(d.data);
-  });
+  dash.draw(name, (el) => { const d = dash.data(id); el.textContent = (d.status === 'ok' && d.data != null) ? fmt(d.data) : (d.status === 'error' ? 'Didn’t load' : '—'); });
 }
 single('cash', 'cash_total', money);
 single('owed', 'owed_total', money);
 single('salesmonth', 'sales_month', money);
-single('evcount', 'events_count', (n) => n === 1 ? '1 thing' : n + ' things');
+dash.draw('monthrange', (el) => { el.textContent = d3.timeFormat('%b 1 to today')(new Date()); });
+
+const balColor = (i) => dash.colors[i % dash.colors.length];
+const nonzero = (d) => d.data.filter((r) => r.balance !== 0);
+dash.draw('seg', (el) => {
+  const d = dash.data('canyon_balances'); if (d.status !== 'ok') { el.replaceChildren(); return; }
+  const rows = nonzero(d); const tot = d3.sum(rows, (r) => Math.abs(r.balance)) || 1;
+  el.replaceChildren(...rows.map((r, i) => { const s = node('i'); s.style.flex = String(Math.abs(r.balance) / tot); s.style.background = balColor(i); return s; }));
+});
+dash.draw('balleg', (el) => {
+  const d = dash.data('canyon_balances'); if (d.status !== 'ok') { el.replaceChildren(node('li', null, stateText(d, 'Balances'))); return; }
+  const rows = nonzero(d); const tot = d3.sum(rows, (r) => r.balance) || 1;
+  el.replaceChildren(...rows.map((r, i) => {
+    const li = node('li'); const dot = node('span', 'hx-dot'); dot.style.background = balColor(i);
+    const n = node('span', null, r.name); n.append(node('em', null, Math.round(100 * r.balance / tot) + '%'));
+    li.append(dot, n, mark(node('span', null, money2(r.balance)), 'canyon_balances', 'balance', 'name=' + encodeURIComponent(r.name)));
+    return li;
+  }));
+});
+
+dash.draw('bars', (el) => {
+  const d = dash.data('canyon_sales_monthly');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Sales didn’t load.' : ''; return; }
+  const months = Array.from(new Set(d.data.map((r) => r.month))).sort();
+  const rows = months.map((m) => ({ month: m, total: d3.sum(d.data.filter((r) => r.month === m), (r) => r.net_sales) }));
+  const W = Math.max(el.clientWidth, 220), H = 150, B = 22;
+  const x = d3.scaleBand().domain(months).range([0, W]).padding(0.35);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.total) || 1]).range([H - B, 6]);
+  const last = months[months.length - 1];
+  const svg = d3.create('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Canyon sales per month, last 6 months');
+  const tip = node('div', 'hx-tip'); tip.hidden = true;
+  svg.selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.month)).attr('width', x.bandwidth()).attr('y', (r) => y(r.total)).attr('height', (r) => Math.max(2, y(0) - y(r.total))).attr('rx', 3)
+    .style('fill', (r) => r.month === last ? dash.colors[0] : 'var(--cds-chart-muted)')
+    .on('pointermove', (ev, r) => { tip.hidden = false; tip.textContent = d3.utcFormat('%B')(d3.utcParse('%Y-%m')(r.month)) + ': ' + money(r.total); const b = el.getBoundingClientRect(); tip.style.left = Math.min(Math.max(ev.clientX - b.left - 40, 0), W - 140) + 'px'; tip.style.top = (ev.clientY - b.top - 36) + 'px'; })
+    .on('pointerleave', () => { tip.hidden = true; });
+  svg.selectAll('text').data(rows).join('text').attr('x', (r) => x(r.month) + x.bandwidth() / 2).attr('y', H - 4).attr('text-anchor', 'middle').text((r) => d3.utcFormat('%b')(d3.utcParse('%Y-%m')(r.month)));
+  el.replaceChildren(svg.node(), tip);
+});
+
+dash.draw('donut', (el) => {
+  const d = dash.data('channel_month'); const tot = dash.data('sales_month');
+  if (d.status !== 'ok' || !d.data) { el.textContent = d.status === 'error' ? 'Sales didn’t load.' : ''; return; }
+  const S = 220, R = S / 2 - 12;
+  const svg = d3.create('svg').attr('width', S).attr('height', S).attr('role', 'img').attr('aria-label', 'This month\'s sales split by channel');
+  const g = svg.append('g').attr('transform', `translate(${S / 2},${S / 2})`);
+  const arcs = d3.pie().value((r) => r.net_sales).sort(null).padAngle(0.06)(d.data);
+  g.selectAll('path').data(arcs).join('path').attr('d', d3.arc().innerRadius(R - 18).outerRadius(R).cornerRadius(9)).style('fill', (a, i) => dash.colors[i % dash.colors.length]);
+  g.append('text').attr('text-anchor', 'middle').attr('dy', '0.1em').style('font-size', '28px').style('fill', 'var(--color-fg)').text(tot.status === 'ok' ? money(tot.data) : '—');
+  g.append('text').attr('text-anchor', 'middle').attr('dy', '1.9em').style('font-size', '14px').style('fill', 'var(--cds-text-secondary)').text('Total');
+  el.replaceChildren(svg.node());
+});
+dash.draw('chanleg', (el) => {
+  const d = dash.data('channel_month'); if (d.status !== 'ok' || !d.data) { el.replaceChildren(); return; }
+  el.replaceChildren(...d.data.map((r, i) => {
+    const li = node('li'); const dot = node('span', 'hx-dot'); dot.style.background = dash.colors[i % dash.colors.length];
+    const n = node('span', null, CHAN[r.channel] || r.channel); n.append(mark(node('em', null, r.share + '%'), 'channel_month', 'share', 'channel=' + r.channel));
+    li.append(dot, n, mark(node('span', null, money(r.net_sales)), 'channel_month', 'net_sales', 'channel=' + r.channel)); return li;
+  }));
+});
 
 dash.draw('cal', (el) => {
-  const d = dash.data('cal_upcoming'); clearSkel(el, d.status);
-  if (d.status === 'error') return msg(el, 'Calendar didn’t load.');
-  if (d.status !== 'ok') return msg(el, '—');
-  if (!d.data.length) return msg(el, 'Nothing on the calendar this week.');
-  const out = []; let last = null;
-  d.data.forEach((r, i) => {
-    if (r.day !== last) { const h = document.createElement('li'); h.className = 'hub-day'; h.textContent = r.day ? fmtDay(parseDay(r.day)) : ''; out.push(h); last = r.day; }
-    const li = document.createElement('li');
-    const u = safeUrl(r.link); const t = document.createElement(u ? 'a' : 'span');
-    if (u) { t.href = u; t.target = '_blank'; t.rel = 'noopener'; }
-    t.textContent = r.title; t.dataset.source = 'cal_upcoming'; t.dataset.field = 'title'; t.dataset.row = String(i);
-    const m = document.createElement('span'); m.className = 'hub-meta'; m.textContent = r.time + (r.location ? ' · ' + r.location : '');
-    li.append(t, m); out.push(li);
-  });
-  el.replaceChildren(...out);
+  const d = dash.data('cal_upcoming');
+  if (d.status !== 'ok') { el.replaceChildren(node('li', 'hx-meta', stateText(d, 'Calendar'))); return; }
+  if (!d.data.length) { empty(el, 'Nothing on the calendar in the next 7 days.'); return; }
+  el.replaceChildren(...d.data.slice(0, 6).map((r, i) => {
+    const dt = r.day ? parseDay(r.day) : null; const tile = node('div', 'hx-date');
+    tile.append(node('b', null, dt ? d3.utcFormat('%b')(dt).toUpperCase() : ''), node('span', null, dt ? d3.utcFormat('%-d')(dt) : ''));
+    return rowEl(tile, mark(node('div', 'hx-name', r.title), 'cal_upcoming', 'title', null), (dt ? d3.utcFormat('%A')(dt) + ' · ' : '') + time12(r.time) + (r.location ? ' · ' + r.location : ''), null, safeUrl(r.link));
+  }).map((li, i) => { li.querySelector('[data-source]').dataset.row = String(i); return li; }));
 });
 
 dash.draw('news', (el) => {
-  const d = dash.data('news'); clearSkel(el, d.status);
-  if (d.status === 'error') return msg(el, 'News didn’t load.');
-  if (d.status !== 'ok') return msg(el, '—');
-  el.replaceChildren(...d.data.map((r, i) => {
-    const li = document.createElement('li'); const u = safeUrl(r.url);
-    const a = document.createElement(u ? 'a' : 'span'); if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; }
-    a.textContent = r.headline; a.dataset.source = 'news'; a.dataset.field = 'headline'; a.dataset.row = String(i);
-    const m = document.createElement('span'); m.className = 'hub-meta'; m.textContent = r.topic + ' · ' + r.source;
-    li.append(a, m); return li;
-  }));
+  const d = dash.data('news'); if (d.status !== 'ok') { el.replaceChildren(node('li', 'hx-meta', stateText(d, 'News'))); return; }
+  const seen = new Set(); const picks = [];
+  d.data.forEach((r, i) => { if (!seen.has(r.topic)) { seen.add(r.topic); picks.push([r, i]); } });
+  const ic = { 'AI': '✦', 'Defense tech': '◆', 'Snacks & CPG': '●' };
+  el.replaceChildren(...picks.map(([r, i]) => { const n = node('div', 'hx-name', r.headline); n.dataset.source = 'news'; n.dataset.field = 'headline'; n.dataset.row = String(i); return rowEl(node('div', 'hx-ico gray', ic[r.topic] || '•'), n, r.topic + ' · ' + r.source, null, safeUrl(r.url)); }));
 });
+
+function projIcon(r) {
+  if (ICO[r.id]) { const [k, t] = ICO[r.id]; return node('div', 'hx-ico ' + k, t); }
+  const ico = node('div', 'hx-ico'); if (LOGO[r.org]) { const im = node('img'); im.src = LOGO[r.org]; im.alt = ''; ico.append(im); } else ico.textContent = (r.name || '?')[0];
+  return ico;
+}
+const projRows = (rows) => rows.map((r) => { const u = safeUrl(r.url); return rowEl(projIcon(r), mark(node('div', 'hx-name', r.name), 'projects', 'name', 'id=' + encodeURIComponent(r.id)), (r.what ? r.what + ' · ' : '') + (u ? u.replace(/^https?:\/\//, '').replace(/\/$/, '') : ''), null, u); });
+const sorted = (d, org) => d.data.filter((r) => r.org === org).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+dash.draw('projorg', (el) => { const d = dash.data('projects'); if (d.status !== 'ok') { el.replaceChildren(node('li', 'hx-meta', stateText(d, 'Projects'))); return; } el.replaceChildren(...projRows(sorted(d, el.dataset.org))); });
 
 const byTouch = (rows) => rows.slice().sort((a, b) => String(b.last_touch || '').localeCompare(String(a.last_touch || '')));
-dash.draw('contacts-short', (el) => {
-  const d = dash.data('contacts');
-  if (d.status === 'error') return msg(el, 'Contacts didn’t load.');
-  if (d.status !== 'ok') return msg(el, '—');
-  if (!d.data.length) return msg(el, 'No one yet. Add your first person under Personal.');
-  el.replaceChildren(...byTouch(d.data).slice(0, 5).map((r) => {
-    const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = r.name;
-    b.dataset.source = 'contacts'; b.dataset.field = 'name'; b.dataset.where = 'id=' + encodeURIComponent(r.id);
-    const m = document.createElement('span'); m.className = 'hub-meta';
-    m.textContent = [r.org, r.last_touch ? 'last touch ' + fmtDay(parseDay(r.last_touch)) : '', r.next ? 'next: ' + r.next : ''].filter(Boolean).join(' · ');
-    li.append(b, m); return li;
-  }));
-});
-dash.draw('contactrows', (el) => {
-  const d = dash.data('contacts');
-  if (d.status !== 'ok') { el.replaceChildren(); return; }
-  el.replaceChildren(...byTouch(d.data).map((r) => {
-    const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.id);
-    [r.name, r.org || '', r.last_touch ? fmtDay(parseDay(r.last_touch)) : '', r.next || ''].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.append(td); });
-    return tr;
-  }));
-});
-dash.draw('contacts-empty', (el) => {
-  const d = dash.data('contacts');
-  el.textContent = d.status === 'error' ? 'Contacts didn’t load.' : (d.status === 'ok' && !d.data.length ? 'No one yet. Add your first person above.' : '');
-});
+const personRow = (r) => { const ini = (r.name || '?').split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase(); return rowEl(node('div', 'hx-ico teal', ini), mark(node('div', 'hx-name', r.name), 'contacts', 'name', 'id=' + encodeURIComponent(r.id)), [r.org, r.next ? 'next: ' + r.next : ''].filter(Boolean).join(' · '), node('span', 'hx-amt hx-meta', r.last_touch ? d3.utcFormat('%b %-d')(parseDay(r.last_touch)) : ''), null); };
+dash.draw('contacts-all', (el) => { const d = dash.data('contacts'); if (d.status !== 'ok') { el.replaceChildren(node('li', 'hx-meta', stateText(d, 'Contacts'))); return; } if (!d.data.length) { empty(el, 'No one yet. Add your first person below.'); return; } el.replaceChildren(...byTouch(d.data).map(personRow)); });
 
-const sortProj = (rows, org) => rows.filter((r) => r.org === org).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
-dash.draw('projlist', (el) => {
-  const d = dash.data('projects'); const org = el.dataset.org;
-  if (d.status !== 'ok') return msg(el, d.status === 'error' ? 'Didn’t load.' : '—');
-  el.replaceChildren(...sortProj(d.data, org).map((r) => {
-    const li = document.createElement('li'); const u = safeUrl(r.url);
-    const a = document.createElement(u ? 'a' : 'span'); if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; }
-    a.textContent = r.name; a.dataset.source = 'projects'; a.dataset.field = 'name'; a.dataset.where = 'id=' + encodeURIComponent(r.id);
-    li.append(a); return li;
-  }));
-});
-dash.draw('projcards', (el) => {
-  const d = dash.data('projects'); const org = el.dataset.org;
-  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Didn’t load.' : '—'; return; }
-  el.replaceChildren(...sortProj(d.data, org).map((r) => {
-    const u = safeUrl(r.url); const a = document.createElement(u ? 'a' : 'div'); a.className = 'hub-link';
-    if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; }
-    const b = document.createElement('b'); b.textContent = r.name; b.dataset.source = 'projects'; b.dataset.field = 'name'; b.dataset.where = 'id=' + encodeURIComponent(r.id);
-    const s = document.createElement('span'); s.textContent = r.what || '';
-    const h = document.createElement('span'); h.textContent = u ? u.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
-    a.append(b, s, h); return a;
-  }));
-});
-
-dash.draw('balances', (el) => {
-  const d = dash.data('canyon_balances');
-  if (d.status === 'error') { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 3; td.textContent = 'Balances didn’t load.'; tr.append(td); el.replaceChildren(tr); return; }
-  if (d.status !== 'ok') { el.replaceChildren(); return; }
-  el.replaceChildren(...d.data.map((r) => {
-    const tr = document.createElement('tr');
-    const a = document.createElement('td'); a.textContent = r.name;
-    const b = document.createElement('td'); b.className = 'num'; b.textContent = '$' + d3.format(',.2f')(r.balance);
-    const c = document.createElement('td'); c.textContent = r.last_on ? fmtDay(parseDay(r.last_on)) : '';
-    tr.append(a, b, c); return tr;
-  }));
-});
 dash.draw('owedrows', (el) => {
-  const d = dash.data('canyon_owed');
-  if (d.status === 'error') { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 3; td.textContent = 'Didn’t load.'; tr.append(td); el.replaceChildren(tr); return; }
-  if (d.status !== 'ok') { el.replaceChildren(); return; }
-  el.replaceChildren(...d.data.map((r) => {
-    const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.id);
-    const a = document.createElement('td'); a.textContent = r.who; a.title = r.description || '';
-    const b = document.createElement('td'); b.className = 'num'; b.textContent = '$' + d3.format(',.2f')(r.amount);
-    const c = document.createElement('td'); c.textContent = r.issued_on ? fmtDay(parseDay(r.issued_on)) : '';
-    tr.append(a, b, c); return tr;
-  }));
-});
-
-dash.draw('saleschart', (el) => {
-  const d = dash.data('canyon_sales_monthly');
-  if (d.status === 'error') { el.textContent = 'Sales didn’t load.'; return; }
-  if (d.status !== 'ok') { el.textContent = ''; return; }
-  const chans = ['farmers_market', 'dtc'];
-  const months = Array.from(new Set(d.data.map((r) => r.month))).sort();
-  const rows = months.map((m) => { const o = { month: m }; chans.forEach((c) => { o[c] = d3.sum(d.data.filter((r) => r.month === m && r.channel === c), (r) => r.net_sales); }); return o; });
-  const W = Math.max(el.clientWidth, 260), H = 220, M = { t: 10, r: 8, b: 26, l: 48 };
-  const x = d3.scaleBand().domain(months).range([M.l, W - M.r]).padding(0.3);
-  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => chans.reduce((s, c) => s + r[c], 0)) || 1]).nice().range([H - M.b, M.t]);
-  const stack = d3.stack().keys(chans)(rows);
-  const svg = d3.create('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Canyon monthly sales by channel, stacked bars');
-  svg.append('g').attr('transform', `translate(0,${H - M.b})`).call(d3.axisBottom(x).tickFormat((m) => d3.utcFormat('%b')(d3.utcParse('%Y-%m')(m))).tickSizeOuter(0)).call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)')).call((g) => g.selectAll('line').remove());
-  svg.append('g').attr('transform', `translate(${M.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat((v) => '$' + d3.format('~s')(v))).call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('x2', W - M.l - M.r).style('stroke', 'var(--cds-chart-grid)'));
-  const tip = document.createElement('div'); tip.className = 'hub-tip'; tip.hidden = true;
-  const names = { farmers_market: 'Farmers markets', dtc: 'Online' };
-  stack.forEach((layer, i) => {
-    svg.append('g').style('fill', dash.colors[i]).selectAll('rect').data(layer).join('rect')
-      .attr('x', (p) => x(p.data.month)).attr('width', x.bandwidth()).attr('y', (p) => y(p[1])).attr('height', (p) => Math.max(0, y(p[0]) - y(p[1])))
-      .on('pointermove', (ev, p) => { tip.hidden = false; tip.textContent = d3.utcFormat('%B')(d3.utcParse('%Y-%m')(p.data.month)) + ' · ' + names[layer.key] + ': $' + d3.format(',.0f')(p.data[layer.key]); const b = el.getBoundingClientRect(); tip.style.left = Math.min(ev.clientX - b.left + 10, W - 180) + 'px'; tip.style.top = (ev.clientY - b.top - 30) + 'px'; })
-      .on('pointerleave', () => { tip.hidden = true; });
-  });
-  el.replaceChildren(svg.node(), tip);
+  const d = dash.data('canyon_owed'); if (d.status !== 'ok') { el.replaceChildren(node('li', 'hx-meta', stateText(d, 'Dues'))); return; }
+  if (!d.data.length) { empty(el, 'No store owes us right now.'); return; }
+  el.replaceChildren(...d.data.map((r) => { const dt = r.issued_on ? parseDay(r.issued_on) : null; const tile = node('div', 'hx-date'); tile.append(node('b', null, dt ? d3.utcFormat('%b')(dt).toUpperCase() : ''), node('span', null, dt ? d3.utcFormat('%-d')(dt) : '')); const w = 'id=' + encodeURIComponent(r.id); return rowEl(tile, mark(node('div', 'hx-name', r.who), 'canyon_owed', 'who', w), r.description || '', mark(node('span', 'hx-amt', money2(r.amount)), 'canyon_owed', 'amount', w), null); }));
 });
 </script>
 
 <script>
-// legend colors + tabs + forms (listen and set attributes only)
-document.querySelectorAll('.hub').forEach((h) => { h.style.setProperty('--hub-c0', dash.colors[0]); h.style.setProperty('--hub-c1', dash.colors[1]); });
-function hubShow(tab) {
-  const tabs = document.querySelectorAll('.hub-tab'); let found = false;
-  tabs.forEach((b) => { if (b.dataset.tab === tab) found = true; });
-  if (!found) tab = 'home';
-  tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
-  document.querySelectorAll('[data-tabpanel]').forEach((s) => { s.hidden = s.dataset.tabpanel !== tab; });
-}
-document.querySelectorAll('.hub-tab').forEach((b) => b.addEventListener('click', () => { hubShow(b.dataset.tab); dash.setLink(b.dataset.tab); }));
-const startTab = (location.hash || '').slice(1);
-if (['canyon', 'cet', 'personal'].includes(startTab)) hubShow(startTab);
-
-async function hubSave(path, row, warnId) {
-  let ok = true;
-  try { const db = await claude.use('db'); await db.collection(path).add(row); } catch (e) { ok = false; }
-  document.querySelectorAll('#' + warnId).forEach((p) => { p.hidden = ok; });
-  return ok;
-}
 document.querySelectorAll('#contact-form').forEach((f) => f.addEventListener('submit', async (ev) => {
   ev.preventDefault(); const v = (n) => (f.elements[n].value || '').trim();
   const t = f.elements.ctouch; const touch = (t.value && t.validity.valid) ? t.value : '';
   if (!v('cname')) return;
-  if (await hubSave('data/hub/contacts', { name: v('cname'), org: v('corg'), last_touch: touch, next: v('cnext'), added: new Date().toISOString() }, 'contact-unsaved')) { ['cname', 'corg', 'ctouch', 'cnext'].forEach((n) => { f.elements[n].value = ''; }); }
-}));
-document.querySelectorAll('#link-form').forEach((f) => f.addEventListener('submit', async (ev) => {
-  ev.preventDefault(); const v = (n) => (f.elements[n].value || '').trim();
-  if (!v('lorg') || !v('lname') || !/^https?:\/\//.test(v('lurl'))) return;
-  if (await hubSave('data/hub/projects', { org: v('lorg'), name: v('lname'), what: v('lwhat'), url: v('lurl'), order: 50 }, 'link-unsaved')) { ['lorg', 'lname', 'lwhat', 'lurl'].forEach((n) => { f.elements[n].value = ''; }); }
+  let ok = true;
+  try { const db = await claude.use('db'); await db.collection('data/hub/contacts').add({ name: v('cname'), org: v('corg'), last_touch: touch, next: v('cnext'), added: new Date().toISOString() }); } catch (e) { ok = false; }
+  document.querySelectorAll('#contact-unsaved').forEach((p) => { p.hidden = ok; });
+  if (ok) ['cname', 'corg', 'ctouch', 'cnext'].forEach((n) => { f.elements[n].value = ''; });
 }));
 </script>
