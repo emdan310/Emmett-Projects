@@ -480,7 +480,7 @@ dash.draw('cal', (el) => {
   }));
 });
 
-const LABEL = { SPY: 'S&P 500', QQQ: 'Nasdaq 100', DIA: 'Dow', CRWV: 'CoreWeave', IRDM: 'Iridium', 'BTC/USD': 'Bitcoin' };
+const LABEL = { SPY: 'Whole market', AIQ: 'AI', SMH: 'AI chips', SHLD: 'Defense tech', UFO: 'Space', SPCX: 'SpaceX', PBJ: 'Food & snacks' };
 dash.draw('mktstate', (el) => { const d = dash.data('market'); const s = d.status === 'ok' ? d.data.find((r) => r.symbol === 'SPY') : null; el.textContent = s ? (s.is_open ? 'Market open' : 'Market closed') : ''; });
 dash.draw('market', (el) => {
   const d = dash.data('market'); if (d.status !== 'ok') return failed(el, d, 'Markets');
