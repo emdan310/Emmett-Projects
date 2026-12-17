@@ -64,7 +64,7 @@
 .hb-eye:active { transform: scale(.97); }
 .hb[data-private="on"] .eye-hide, .hb:not([data-private="on"]) .eye-show { display: none; }
 .hb[data-private="on"] .ppl-n, .hb[data-private="on"] .ppl-a { filter: blur(6px); }
-.hb[data-private="on"] .g-spark, .hb[data-private="on"] .priv-bar { opacity: 0; }
+.hb[data-private="on"] .priv-bar { opacity: 0; }
 .hb[data-private="on"] .money { color: transparent !important; background: color-mix(in srgb, var(--fg) 10%, transparent) !important; border-radius: 6px; user-select: none; }
 .hb[data-private="on"] .fin-pill.money { background: color-mix(in srgb, var(--fg) 8%, transparent) !important; }
 .hb[data-private="on"] .t-glass b.money { background: rgba(22,24,29,.1) !important; }
@@ -137,35 +137,70 @@
 .td-err { margin: 0; font-size: 13px; color: #C0392B; }
 .td-empty { font-size: 14px; color: var(--mute); padding: 4px 0; }
 /* richer project tiles */
-.hb .tc-canyon { display: flex; flex-direction: column; gap: 10px; padding: 16px 12px 12px; }
-.hb .tc-canyon img.t-logo { position: static; transform: none; width: 30%; max-width: 104px; margin: 2px 0 0 8px; }
-.tc-canyon .t-glass { position: static; margin-top: auto; }
-.t-say { display: block; padding: 0 8px; font-size: 14px; line-height: 1.4; color: #4A3A2A; }
-.t-say b { font-weight: 600; color: #16181D; }
-.tc-canyon .t-glass { display: flex; flex-direction: column; gap: 6px; }
-.g-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
-.g-spark { display: block; height: 34px; }
-.g-spark svg { display: block; width: 100%; height: 34px; overflow: visible; }
-.hb .tc-cet img.t-logo { top: 20px; left: 20px; transform: none; width: 46%; max-width: 150px; }
-.cet-list { position: absolute; left: 14px; right: 14px; top: 70px; bottom: 52px; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
-.cet-i { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 8px; align-items: baseline; padding: 3px 6px; }
-.cet-i i { width: 8px; height: 8px; border-radius: 50%; background: #A6A6AD; transform: translateY(-1px); }
-.cet-i i.s-active { background: #1F9D55; } .cet-i i.s-waiting { background: #E5A93B; } .cet-i i.s-next { background: #2F6FEB; }
-.cet-n { font-size: 14px; font-weight: 600; } .cet-n small { font-weight: 500; font-size: 12px; color: #6E6E73; margin-left: 6px; }
-.cet-s { grid-column: 2; font-size: 12px; color: #6E6E73; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* project tiles v3 */
+.hb .t.rich { display: flex; flex-direction: column; gap: 12px; padding: 18px 18px 16px; }
+.hb .t.rich img.t-logo { position: static; transform: none; height: 34px; width: auto; max-width: 60%; object-fit: contain; object-position: left; align-self: flex-start; }
+.hb .t.rich .t-go { top: 14px; right: 14px; }
+@keyframes hbrise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes hbgrow { from { transform: scaleX(0); } }
+@keyframes hbpulse { 0% { box-shadow: 0 0 0 0 rgba(31,157,85,.5); } 70% { box-shadow: 0 0 0 7px rgba(31,157,85,0); } 100% { box-shadow: 0 0 0 0 rgba(31,157,85,0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .rise > * { animation: hbrise .45s cubic-bezier(.2,.8,.2,1) both; }
+  .rise > *:nth-child(2) { animation-delay: .06s; } .rise > *:nth-child(3) { animation-delay: .12s; } .rise > *:nth-child(4) { animation-delay: .18s; } .rise > *:nth-child(5) { animation-delay: .24s; }
+  .fl-bar i { animation: hbgrow .7s cubic-bezier(.2,.8,.2,1) both; transform-origin: left; }
+  .cet-dot.s-active { animation: hbpulse 2s infinite; }
+}
+/* canyon */
+.cy-head { font-family: var(--g); font-size: 19px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; color: #2A1E14; }
+.cy-sub { font-size: 13px; color: #7A6450; margin-top: 2px; }
+.cy-fl { display: flex; flex-direction: column; gap: 8px; }
+.fl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 8px; font-size: 13px; color: #4A3A2A; }
+.fl b { font-weight: 600; color: #2A1E14; } .fl .left { font-variant-numeric: tabular-nums; color: #7A6450; }
+.fl .left.low { color: #C0392B; font-weight: 600; }
+.fl-bar { grid-column: 1 / -1; height: 6px; border-radius: 4px; background: rgba(42,30,20,.08); overflow: hidden; }
+.fl-bar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #E0893A, #C75B2A); }
+.cy-foot { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; align-items: end; padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.75); }
+.cy-foot > span { font-size: 11px; color: #7A6450; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+.cy-foot b { display: block; font-family: var(--g); font-size: 18px; font-weight: 700; color: #2A1E14; text-transform: none; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.g-spark { display: block; height: 32px; grid-column: 1 / -1; }
+.g-spark svg { display: block; width: 100%; height: 32px; overflow: visible; }
+/* cet */
+.cet-bar { display: flex; gap: 4px; }
+.cet-bar i { flex: 1; height: 6px; border-radius: 3px; background: #E5E5EA; }
+.cet-bar i.s-active { background: #1F9D55; } .cet-bar i.s-waiting { background: #E5A93B; } .cet-bar i.s-next { background: #2F6FEB; }
+.cet-list { display: flex; flex-direction: column; gap: 2px; }
+.cet-i { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 10px; }
+.cet-i:hover { background: #F4F4F6; }
+.cet-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #C7C7CC; }
+.cet-dot.s-active { background: #1F9D55; } .cet-dot.s-waiting { background: #E5A93B; } .cet-dot.s-next { background: #2F6FEB; }
+.cet-n { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cet-p { flex: none; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #F2F2F4; color: #6E6E73; }
+.cet-p.s-active { background: #E3F4EA; color: #17723F; } .cet-p.s-waiting { background: #FBF0DC; color: #9A5B00; } .cet-p.s-next { background: #E6EEFD; color: #2456C4; }
+.hb details.t.rich > summary { position: static; display: flex; flex-direction: column; gap: 12px; height: 100%; }
+.cet-now { display: block; font-size: 13px; line-height: 1.4; color: #3A3A3F; padding: 10px 12px; border-radius: 12px; background: #F4F4F6; }
+.cet-now b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #17723F; margin-bottom: 2px; }
+.cet-now:empty { display: none; }
+.hb .tc-cet .t-chip { position: static; align-self: flex-start; margin-top: auto; }
+.tc-cet.rich { padding-bottom: 14px; }
+/* learning */
 .tc-learn { cursor: default; } .tc-learn:hover { transform: none; }
 .tc-learn .t-go { color: #fff; }
-.lsn { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
-.lsn a, .lsn span.lsn-i { display: block; padding: 9px 12px; border-radius: 12px; background: rgba(255,255,255,.12); transition: background .15s; }
-.lsn a:hover { background: rgba(255,255,255,.2); }
-.lsn b { display: block; font-size: 14px; font-weight: 500; line-height: 1.3; }
+.ln-count { font-family: var(--g); font-size: 40px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+.ln-count small { display: block; font-family: var(--font-anthropic-sans); font-size: 13px; font-weight: 500; opacity: .8; letter-spacing: 0; margin-top: 4px; }
+.lsn { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
+.lsn a, .lsn span.lsn-i { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 0 10px; align-items: center; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.12); transition: background .15s, transform .15s; }
+.lsn a:hover { background: rgba(255,255,255,.2); transform: translateX(2px); }
+.lsn em { grid-row: span 2; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 13px; background: #F5B700; color: #1A4529; }
+.lsn b { font-size: 14px; font-weight: 500; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .lsn small { font-size: 12px; opacity: .75; }
 #projects .t { min-height: 270px; }
-#projects { grid-template-columns: repeat(5, minmax(0, 1fr)); } #projects > .t { grid-column: auto; }
-@media (max-width: 1100px) { #projects { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 640px) { #projects { grid-template-columns: minmax(0, 1fr); } }
-.tc-canyon { background: #F7EFE4; } .tc-canyon .t-logo { width: 44%; max-width: 150px; }
-.tc-cet { background: #FFFFFF; } .tc-cet .t-logo { width: 68%; max-width: 230px; top: 40%; }
+#projects { grid-template-columns: repeat(3, minmax(0, 1fr)); } #projects > .t { grid-column: auto; }
+#projects > .tc-contacts { grid-column: span 2; min-height: 200px; }
+#projects > .tc-brain { min-height: 200px; }
+#projects > .tc-contacts .ppl { display: grid; grid-template-columns: 1fr 1fr; }
+@media (max-width: 760px) { #projects { grid-template-columns: minmax(0, 1fr); } #projects > .tc-contacts { grid-column: auto; } #projects > .tc-contacts .ppl { grid-template-columns: minmax(0, 1fr); } }
+.tc-canyon { background: #F7EFE4; }
+.tc-cet { background: #FFFFFF; }
 .tc-learn { background: linear-gradient(160deg, #24603A, #1A4529); }
 .tc-brain { background: linear-gradient(160deg, #22252C, #121418); }
 details.t > summary { list-style: none; display: block; position: absolute; inset: 0; cursor: pointer; }
@@ -237,27 +272,32 @@ details.t[open] { overflow: visible; z-index: 3; }
 
   <p class="hb-label">Projects &amp; people</p>
   <div class="hb-grid" id="projects">
-    <a class="t light tc-canyon" data-name="canyon bites operating os" href="https://canyon-bites-shared.vercel.app" target="_blank" rel="noopener" aria-label="Canyon Bites, open Canyon OS">
+    <a class="t light tc-canyon rich" data-name="canyon bites operating os" href="https://canyon-bites-shared.vercel.app" target="_blank" rel="noopener" aria-label="Canyon Bites, open Canyon OS">
       <img class="t-logo" src="/_blob/601a752abdad90f835ada3ea3aadab0b" alt="">
       <span class="t-go" aria-hidden="true">↗</span>
-      <span class="t-say" data-draw="canyonsay" data-source="canyon_stock">—</span>
-      <span class="t-glass">
-        <span class="g-row"><span>Cash<b class="money" data-draw="cash" data-source="cash_total">—</b></span><span>This month<b class="money" data-draw="salesmonth" data-source="sales_month">—</b></span></span>
+      <span class="rise" data-draw="canyonsay" data-source="canyon_stock"></span>
+      <span class="cy-fl rise" data-draw="flavors" data-source="canyon_stock"></span>
+      <span class="cy-foot">
+        <span>Cash<b class="money" data-draw="cash" data-source="cash_total">—</b></span>
+        <span>This month<b class="money" data-draw="salesmonth" data-source="sales_month">—</b></span>
         <span class="g-spark" data-draw="spark" data-source="sales_by_month"></span>
       </span>
     </a>
-    <details class="t light tc-cet" data-name="cet sandbox events platform job board skills solicitations">
+    <details class="t light tc-cet rich" data-name="cet sandbox events platform job board skills solicitations">
       <summary aria-label="CET Sandbox: work in progress and sites">
         <img class="t-logo" src="/_blob/89d430af596acc4f28480774ceb6b844" alt="">
-        <span class="cet-list" data-draw="cetwork" data-source="cet_active"></span>
+        <span class="cet-bar" data-draw="cetbar" data-source="cet_active"></span>
+        <span class="cet-list rise" data-draw="cetwork" data-source="cet_active"></span>
+        <span class="cet-now" data-draw="cetnow" data-source="cet_active"></span>
         <span class="t-chip"><span data-draw="cetcount" data-source="projects">—</span> ▾</span>
       </summary>
       <div class="t-menu" data-draw="cetlinks" data-source="projects"></div>
     </details>
-    <section class="t tc-learn" data-name="learning lessons">
+    <section class="t tc-learn rich" data-name="learning lessons">
       <a class="t-go" href="https://claude.ai/artifact/NNbSBYePWLATDxsb8BTAZ8" target="_blank" rel="noopener" aria-label="Open Learning">↗</a>
-      <span class="t-top"><span class="t-name">Learning</span><span class="t-sub">Recent lessons</span></span>
-      <span class="lsn" data-draw="lessons" data-source="lessons"></span>
+      <span class="t-name">Learning</span>
+      <span class="ln-count" data-draw="lncount" data-source="lessons">—</span>
+      <span class="lsn rise" data-draw="lessons" data-source="lessons"></span>
     </section>
     <a class="t tc-brain" data-name="brain" href="https://github.com/emdan310/emmett-brain" target="_blank" rel="noopener">
       <svg class="art" aria-hidden="true" viewBox="0 0 320 210" preserveAspectRatio="xMaxYMid meet"><g stroke="#4A4E58" stroke-width="3" fill="none" stroke-linecap="round"><path d="M240 206 V160 M240 160 L194 122 M240 160 L286 122 M194 122 L168 80 M194 122 L214 76 M286 122 L266 76 M286 122 L308 80 M214 76 L204 38 M266 76 L278 36"></path></g><g fill="#16181D" stroke="#8A8F9A" stroke-width="3"><circle cx="240" cy="160" r="10"></circle><circle cx="194" cy="122" r="9"></circle><circle cx="286" cy="122" r="9"></circle><circle cx="168" cy="80" r="7"></circle><circle cx="308" cy="80" r="7"></circle></g><g fill="#F5B700"><circle cx="214" cy="76" r="9"></circle><circle cx="266" cy="76" r="9"></circle><circle cx="204" cy="38" r="7"></circle><circle cx="278" cy="36" r="11"></circle></g></svg>
@@ -309,7 +349,7 @@ dash.loader('finance', { description: 'One row per line of the snapshot: the sum
 const gmailThreads = (answer) => { const a = typeof answer === 'string' ? JSON.parse(answer) : answer; return (a && a.threads) || []; };
 dash.loader('lessons', { description: 'One row per lesson email: its title without the "Lesson:" prefix, the date and the Gmail link.', fn: ({ answer }) => ({
   columns: ['title', 'day', 'link'],
-  rows: gmailThreads(answer).map((t) => { const m = (t.messages || [])[0] || {}; return { title: String(m.subject || '').replace(/^\s*lesson:\s*/i, ''), day: String(m.date || '').slice(0, 10), link: t.viewUrl || m.viewUrl || '' }; }).filter((r) => r.title)
+  rows: gmailThreads(answer).map((t) => { const m = (t.messages || [])[0] || {}; return { isLesson: /^\s*lesson:/i.test(String(m.subject || '')), title: String(m.subject || '').replace(/^\s*lesson:\s*/i, ''), day: String(m.date || '').slice(0, 10), link: t.viewUrl || m.viewUrl || '' }; }).filter((r) => r.title && r.isLesson).map(({ isLesson, ...r }) => r)
 }) });
 dash.loader('intouch', { description: 'One row per person: whoever sent you a message, or whoever you wrote to, on these threads (not you, not automated senders, not cc lists), with the last day you were in touch. Email addresses are dropped.', fn: ({ answer }) => {
   const bot = /no-?reply|notification|mailer|^info@|support|bot|news|hello@|team@|updates?@|receipts?@|^poland@/i; const last = new Map();
@@ -329,6 +369,8 @@ dash.loader('canyon_stock', { description: 'Rows from the SQL answer; counts as 
   if (!m) throw new Error(String(answer).slice(0, 300));
   return JSON.parse(m[1]).map((r) => ({ flavor: r.flavor, on_hand: Number(r.on_hand), sold_7d: Number(r.sold_7d), status: r.status }));
 }});
+dash.calc('canyon_bags_week', { inputs: ['canyon_stock'], title: 'Canyon bags sold, last 7 days', description: 'Bags sold in the last 7 days, all flavors added up.', fn: (stock) => d3.sum(stock, (r) => r.sold_7d) });
+dash.calc('lessons_count', { inputs: ['lessons'], title: 'Lessons saved', description: 'How many lesson emails there are.', fn: (lessons) => lessons.length });
 dash.calc('sales_by_month', { inputs: ['canyon_sales_monthly'], title: 'Canyon sales per month', description: 'Each month\'s sales, all channels added up.', fn: (sales) => d3.rollups(sales, (v) => d3.sum(v, (r) => r.net_sales), (r) => r.month).sort((a, b) => d3.ascending(a[0], b[0])).map(([month, total]) => ({ month, total })) });
 dash.calc('cash_total', { inputs: ['canyon_balances'], title: 'Canyon cash, all accounts', description: 'Sum of every account balance.', fn: (balances) => d3.sum(balances, (r) => r.balance) });
 dash.calc('sales_month', { inputs: ['canyon_sales_monthly'], title: 'Canyon sales this month', description: 'This month\'s sales, all channels.', fn: (sales) => { const last = d3.max(sales, (r) => r.month); return d3.sum(sales.filter((r) => r.month === last), (r) => r.net_sales); } });
@@ -419,15 +461,24 @@ dash.draw('intouch', (el) => {
 
 // canyon
 dash.draw('canyonsay', (el) => {
-  const d = dash.data('canyon_stock'); if (d.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; }
-  const low = d.data.find((r) => (r.status === 'low' || r.status === 'out') && r.on_hand >= 0); const top = d.data[0]; const w = (r) => 'flavor=' + encodeURIComponent(r.flavor);
-  const b = (r, f, txt) => mark(node('b', null, txt), 'canyon_stock', f, w(r));
-  const parts = [];
-  if (top && top.sold_7d > 0) parts.push(b(top, 'flavor', top.flavor), ' is flying: ', b(top, 'sold_7d', d3.format(',')(top.sold_7d)), ' bags this week.');
-  if (low && low.status === 'out') parts.push(' ', b(low, 'flavor', low.flavor), ' is sold out.');
-  else if (low) parts.push(low === top ? ' Only ' : ' ' + low.flavor + ' is low: ', b(low, 'on_hand', d3.format(',')(low.on_hand)), low === top ? ' left, time to make more.' : ' left.');
-  if (!parts.length) parts.push('Quiet week: no bags sold yet.');
-  el.replaceChildren(...parts);
+  const d = dash.data('canyon_stock'); if (d.status !== 'ok' || !d.data.length) { el.replaceChildren(); return; }
+  const top = d.data[0]; const w = 'flavor=' + encodeURIComponent(top.flavor); const week = d3.sum(d.data, (r) => r.sold_7d);
+  const head = node('div', 'cy-head');
+  if (top.sold_7d > 0) head.append(mark(node('span', null, top.flavor), 'canyon_stock', 'flavor', w), ' is flying');
+  else head.append('Quiet week so far');
+  const sub = node('div', 'cy-sub'); sub.append(mark(node('span', null, d3.format(',')(week)), 'canyon_bags_week', '', null), ' bags sold in the last 7 days');
+  sub.firstChild.removeAttribute('data-field'); sub.firstChild.removeAttribute('data-where');
+  el.replaceChildren(head, sub);
+});
+dash.draw('flavors', (el) => {
+  const d = dash.data('canyon_stock'); if (d.status !== 'ok') { el.replaceChildren(); return; }
+  const mx = d3.max(d.data, (r) => r.sold_7d) || 1;
+  el.replaceChildren(...d.data.slice(0, 4).map((r) => { const w = 'flavor=' + encodeURIComponent(r.flavor); const f = node('span', 'fl');
+    const nm = node('span'); nm.append(mark(node('b', null, r.flavor), 'canyon_stock', 'flavor', w), ' · ', mark(node('span', null, d3.format(',')(r.sold_7d)), 'canyon_stock', 'sold_7d', w), ' sold');
+    const low = r.status === 'low' || r.status === 'out';
+    const left = r.on_hand < 0 ? node('span', 'left', 'needs a count') : mark(node('span', 'left' + (low ? ' low' : ''), d3.format(',')(r.on_hand) + ' left'), 'canyon_stock', 'on_hand', w);
+    const bar = node('span', 'fl-bar'); const fill = node('i'); fill.style.width = Math.max(2, 100 * r.sold_7d / mx) + '%'; bar.append(fill);
+    f.append(nm, left, bar); return f; }));
 });
 dash.draw('spark', (el) => {
   const d = dash.data('sales_by_month'); if (d.status !== 'ok' || !d.data || d.data.length < 2) { el.replaceChildren(); return; }
@@ -444,22 +495,29 @@ dash.draw('spark', (el) => {
 
 // cet
 const STATE = { Active: 's-active', Waiting: 's-waiting', 'Next up': 's-next' };
+const cetSorted = (d) => d.data.slice().sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+dash.draw('cetbar', (el) => { const d = dash.data('cet_active'); if (d.status !== 'ok') { el.replaceChildren(); return; }
+  el.replaceChildren(...cetSorted(d).map((r) => { const i = node('i', STATE[r.state] || null); i.title = r.name + ': ' + r.state; return i; })); });
+dash.draw('cetnow', (el) => { const d = dash.data('cet_active'); const r = d.status === 'ok' ? cetSorted(d).find((x) => x.state === 'Active') : null;
+  if (!r) { el.replaceChildren(); return; } el.replaceChildren(node('b', null, 'Now · ' + r.name), mark(node('span', null, r.note || ''), 'cet_active', 'note', 'id=' + encodeURIComponent(r.id))); });
 dash.draw('cetwork', (el) => {
   const d = dash.data('cet_active'); if (d.status !== 'ok') return failed(el, d, 'CET work');
-  el.replaceChildren(...d.data.slice().sort((a, b) => (a.order ?? 99) - (b.order ?? 99)).map((r) => {
-    const w = 'id=' + encodeURIComponent(r.id); const i = node('span', 'cet-i'); const dot = node('i', STATE[r.state] || null);
-    const n = mark(node('span', 'cet-n', r.name), 'cet_active', 'name', w); n.append(mark(node('small', null, r.state), 'cet_active', 'state', w));
-    i.append(dot, n, mark(node('span', 'cet-s', r.note || ''), 'cet_active', 'note', w)); return i;
+  el.replaceChildren(...cetSorted(d).map((r) => {
+    const w = 'id=' + encodeURIComponent(r.id); const i = node('span', 'cet-i'); i.title = r.note || '';
+    i.append(node('i', 'cet-dot ' + (STATE[r.state] || '')), mark(node('span', 'cet-n', r.name), 'cet_active', 'name', w), mark(node('span', 'cet-p ' + (STATE[r.state] || ''), r.state), 'cet_active', 'state', w)); return i;
   }));
 });
 
 // learning
+dash.draw('lncount', (el) => { const d = dash.data('lessons'); if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const n = mark(node('span', null, String(d.data.length)), 'lessons_count', '', null); n.removeAttribute('data-field'); n.removeAttribute('data-where');
+  el.replaceChildren(n, node('small', null, d.data.length === 1 ? 'lesson saved' : 'lessons saved')); });
 dash.draw('lessons', (el) => {
   const d = dash.data('lessons'); if (d.status !== 'ok') return el.replaceChildren(node('span', 'ppl-none', d.status === 'error' ? 'Lessons didn’t load.' : ''));
-  if (!d.data.length) { el.replaceChildren(node('span', 'ppl-none', 'No lessons yet.')); return; }
+  if (!d.data.length) { el.replaceChildren(node('span', 'ppl-none', 'Email yourself a “Lesson:” and it shows up here.')); return; }
   el.replaceChildren(...d.data.slice(0, 3).map((r, i) => { const u = safeUrl(r.link); const a = linkify(node(u ? 'a' : 'span', u ? null : 'lsn-i'), u);
     const t = node('b', null, r.title); t.dataset.source = 'lessons'; t.dataset.field = 'title'; t.dataset.row = String(i);
-    const dt = parseDay(r.day); a.append(t, node('small', null, dt ? d3.utcFormat('%b %-d')(dt) : '')); return a; }));
+    const dt = parseDay(r.day); a.append(node('em', null, (r.title.match(/[A-Za-z0-9]/) || ['•'])[0].toUpperCase()), t, node('small', null, dt ? d3.utcFormat('%b %-d')(dt) : '')); return a; }));
 });
 
 dash.draw('cal', (el) => {
