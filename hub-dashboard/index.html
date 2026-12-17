@@ -26,6 +26,7 @@
 .k-fin { color: #1F8A4C; } .k-fin i { background: #1F9D55; }
 /* personal finances */
 .fin { display: flex; flex-direction: column; gap: 14px; }
+.fin-leg span .money { color: inherit; }
 .fin-big { font-family: var(--g); font-weight: 700; font-size: 38px; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .fin-cap { font-size: 14px; color: var(--mute); margin-top: 6px; }
 .fin-pill { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, #1F9D55 12%, transparent); color: #17723F; }
@@ -41,6 +42,20 @@
 .fin-acc .v { font-size: 14px; white-space: nowrap; }
 .fin-bar { display: flex; height: 8px; border-radius: 6px; overflow: hidden; gap: 2px; margin-top: 14px; }
 .fin-leg { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 12px; color: var(--mute); }
+.fin-sec { display: flex; flex-direction: column; gap: 8px; }
+.fin-sec + .fin-sec { padding-top: 14px; border-top: 1px solid var(--line); }
+.fin-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; color: var(--mute); }
+.fin-h b { font-family: var(--g); font-size: 20px; font-weight: 700; color: var(--fg); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.fin-h b.pos { color: #17723F; } .fin-h b.neg { color: #C0392B; }
+.fin-mv { list-style: none; margin: 0; padding: 0; }
+.fin-mv li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; font-size: 14px; font-variant-numeric: tabular-nums; border-top: 1px solid var(--line); }
+.fin-mv li:first-child { border-top: 0; }
+.fin-mv .up { color: #17723F; font-weight: 600; } .fin-mv .dn { color: #C0392B; font-weight: 600; }
+.fin-wait { font-size: 13px; color: var(--mute); padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--fg) 3.5%, transparent); }
+.fin-flow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.fin-flow i { display: block; height: 8px; border-radius: 4px; }
+.fin-flow span:last-child, .fin-flow .v { color: var(--fg); text-align: right; }
+.fin-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .fin-leg i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
 @media (max-width: 640px) { .nw a, .nw div.nw-i { grid-template-columns: minmax(0, 1fr); gap: 6px; } .nw-tag { grid-row: auto; } .nw-s { grid-column: 1; } }
 .hb-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -49,7 +64,7 @@
 .hb-eye:active { transform: scale(.97); }
 .hb[data-private="on"] .eye-hide, .hb:not([data-private="on"]) .eye-show { display: none; }
 .hb[data-private="on"] .ppl-n, .hb[data-private="on"] .ppl-a { filter: blur(6px); }
-.hb[data-private="on"] .g-spark { opacity: 0; }
+.hb[data-private="on"] .g-spark, .hb[data-private="on"] .priv-bar { opacity: 0; }
 .hb[data-private="on"] .money { color: transparent !important; background: color-mix(in srgb, var(--fg) 10%, transparent) !important; border-radius: 6px; user-select: none; }
 .hb[data-private="on"] .fin-pill.money { background: color-mix(in srgb, var(--fg) 8%, transparent) !important; }
 .hb[data-private="on"] .t-glass b.money { background: rgba(22,24,29,.1) !important; }
@@ -145,7 +160,10 @@
 .lsn a:hover { background: rgba(255,255,255,.2); }
 .lsn b { display: block; font-size: 14px; font-weight: 500; line-height: 1.3; }
 .lsn small { font-size: 12px; opacity: .75; }
-#projects .t, #today .t { min-height: 270px; }
+#projects .t { min-height: 270px; }
+#projects { grid-template-columns: repeat(5, minmax(0, 1fr)); } #projects > .t { grid-column: auto; }
+@media (max-width: 1100px) { #projects { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { #projects { grid-template-columns: minmax(0, 1fr); } }
 .tc-canyon { background: #F7EFE4; } .tc-canyon .t-logo { width: 44%; max-width: 150px; }
 .tc-cet { background: #FFFFFF; } .tc-cet .t-logo { width: 68%; max-width: 230px; top: 40%; }
 .tc-learn { background: linear-gradient(160deg, #24603A, #1A4529); }
@@ -195,15 +213,10 @@ details.t[open] { overflow: visible; z-index: 3; }
       <ul class="td" data-draw="todos" data-source="todos"></ul>
       <p class="td-err" id="td-unsaved" hidden>That wasn’t saved.</p>
     </section>
-    <section class="w s5" id="upcoming" data-embeddable>
+    <section class="w s8" id="upcoming" data-embeddable>
       <h2 class="w-h"><span class="w-k k-cal"><i></i>Coming up</span><span class="w-aside">Next 7 days</span></h2>
       <div class="cal" data-draw="cal" data-source="cal_upcoming"></div>
     </section>
-    <a class="t tc-contacts s3" id="contacts" data-name="contacts people tracker" href="https://claude.ai/artifact/RHXSDK9g4ugTCjGewD8MU5" target="_blank" rel="noopener">
-      <span class="t-top"><span class="t-name">Contacts</span><span class="t-sub">In touch lately</span></span>
-      <span class="t-go" aria-hidden="true">↗</span>
-      <span class="ppl" data-draw="intouch" data-source="intouch"></span>
-    </a>
   </div>
 
   <p class="hb-label">Money &amp; markets</p>
@@ -222,9 +235,9 @@ details.t[open] { overflow: visible; z-index: 3; }
     </section>
   </div>
 
-  <p class="hb-label">Projects</p>
+  <p class="hb-label">Projects &amp; people</p>
   <div class="hb-grid" id="projects">
-    <a class="t light tc-canyon s3" data-name="canyon bites operating os" href="https://canyon-bites-shared.vercel.app" target="_blank" rel="noopener" aria-label="Canyon Bites, open Canyon OS">
+    <a class="t light tc-canyon" data-name="canyon bites operating os" href="https://canyon-bites-shared.vercel.app" target="_blank" rel="noopener" aria-label="Canyon Bites, open Canyon OS">
       <img class="t-logo" src="/_blob/601a752abdad90f835ada3ea3aadab0b" alt="">
       <span class="t-go" aria-hidden="true">↗</span>
       <span class="t-say" data-draw="canyonsay" data-source="canyon_stock">—</span>
@@ -233,7 +246,7 @@ details.t[open] { overflow: visible; z-index: 3; }
         <span class="g-spark" data-draw="spark" data-source="sales_by_month"></span>
       </span>
     </a>
-    <details class="t light tc-cet s3" data-name="cet sandbox events platform job board skills solicitations">
+    <details class="t light tc-cet" data-name="cet sandbox events platform job board skills solicitations">
       <summary aria-label="CET Sandbox: work in progress and sites">
         <img class="t-logo" src="/_blob/89d430af596acc4f28480774ceb6b844" alt="">
         <span class="cet-list" data-draw="cetwork" data-source="cet_active"></span>
@@ -241,15 +254,20 @@ details.t[open] { overflow: visible; z-index: 3; }
       </summary>
       <div class="t-menu" data-draw="cetlinks" data-source="projects"></div>
     </details>
-    <section class="t tc-learn s3" data-name="learning lessons">
+    <section class="t tc-learn" data-name="learning lessons">
       <a class="t-go" href="https://claude.ai/artifact/NNbSBYePWLATDxsb8BTAZ8" target="_blank" rel="noopener" aria-label="Open Learning">↗</a>
       <span class="t-top"><span class="t-name">Learning</span><span class="t-sub">Recent lessons</span></span>
       <span class="lsn" data-draw="lessons" data-source="lessons"></span>
     </section>
-    <a class="t tc-brain s3" data-name="brain" href="https://github.com/emdan310/emmett-brain" target="_blank" rel="noopener">
+    <a class="t tc-brain" data-name="brain" href="https://github.com/emdan310/emmett-brain" target="_blank" rel="noopener">
       <svg class="art" aria-hidden="true" viewBox="0 0 320 210" preserveAspectRatio="xMaxYMid meet"><g stroke="#4A4E58" stroke-width="3" fill="none" stroke-linecap="round"><path d="M240 206 V160 M240 160 L194 122 M240 160 L286 122 M194 122 L168 80 M194 122 L214 76 M286 122 L266 76 M286 122 L308 80 M214 76 L204 38 M266 76 L278 36"></path></g><g fill="#16181D" stroke="#8A8F9A" stroke-width="3"><circle cx="240" cy="160" r="10"></circle><circle cx="194" cy="122" r="9"></circle><circle cx="286" cy="122" r="9"></circle><circle cx="168" cy="80" r="7"></circle><circle cx="308" cy="80" r="7"></circle></g><g fill="#F5B700"><circle cx="214" cy="76" r="9"></circle><circle cx="266" cy="76" r="9"></circle><circle cx="204" cy="38" r="7"></circle><circle cx="278" cy="36" r="11"></circle></g></svg>
       <span class="t-go" aria-hidden="true">↗</span>
       <span class="t-cap"><span class="t-name" style="display:block">Brain</span><span class="t-sub" style="display:block">Coming later</span></span>
+    </a>
+    <a class="t tc-contacts" id="contacts" data-name="contacts people tracker" href="https://claude.ai/artifact/RHXSDK9g4ugTCjGewD8MU5" target="_blank" rel="noopener">
+      <span class="t-top"><span class="t-name">Contacts</span><span class="t-sub">In touch lately</span></span>
+      <span class="t-go" aria-hidden="true">↗</span>
+      <span class="ppl" data-draw="intouch" data-source="intouch"></span>
     </a>
   </div>
   <p class="hb-none" id="no-match" hidden>No project matches that.</p>
@@ -279,10 +297,11 @@ dash.loader('market', { description: 'One row per symbol from the batch of quote
   if (!res.length) throw new Error((answer && answer.error) || 'No quotes came back');
   return { columns: ['symbol', 'name', 'price', 'change', 'percent_change', 'is_open', 'low52', 'high52'], rows: res.map((r) => { const q = (r.response && r.response.data) || {}; const f = q.fifty_two_week || {}; return { symbol: q.symbol || '', name: q.name || '', price: Number(q.close), change: Number(q.change), percent_change: Number(q.percent_change), is_open: !!q.is_market_open, low52: Number(f.low), high52: Number(f.high) }; }).filter((r) => r.symbol) };
 }});
-dash.loader('finance', { description: 'One row per line of the snapshot: the summary figures, each account, each spending category.', fn: ({ answer }) => {
+dash.loader('finance', { description: 'One row per line of the snapshot: the summary figures, each account, the investment mix, each spending category.', fn: ({ answer }) => {
   const s = answer.summary || {}; const rows = [];
   Object.entries(s).forEach(([k, v]) => rows.push({ grp: 'summary', label: k, detail: '', value: Number(v) }));
   (answer.accounts || []).forEach((a) => rows.push({ grp: 'account', label: a.name, detail: a.kind, value: Number(a.balance) }));
+  (answer.allocation || []).forEach((a) => rows.push({ grp: 'alloc', label: a.name, detail: '', value: Number(a.value) }));
   (answer.categories || []).forEach((c) => rows.push({ grp: 'category', label: c.category, detail: '', value: Number(c.amount) }));
   rows.push({ grp: 'asof', label: answer.asof || '', detail: '', value: 0 });
   return { columns: ['grp', 'label', 'detail', 'value'], rows };
@@ -335,20 +354,37 @@ const money2 = (v) => (v < 0 ? '−$' : '$') + d3.format(',.0f')(Math.abs(v));
 dash.draw('finasof', (el) => { const d = dash.data('finance'); const r = d.status === 'ok' ? d.data.find((x) => x.grp === 'asof') : null; const dt = r && parseDay(r.label); el.textContent = dt ? 'As of ' + d3.utcFormat('%b %-d')(dt) : ''; });
 dash.draw('fin', (el) => {
   const d = dash.data('finance'); if (d.status !== 'ok') return failed(el, d, 'Finances');
-  const S = {}; d.data.forEach((r, i) => { if (r.grp === 'summary') S[r.label] = { v: r.value, i }; });
-  const cell = (key) => mark(node('b', 'money' + (key === 'cashflow' && S[key] && S[key].v < 0 ? ' neg' : ''), S[key] ? money2(S[key].v) : '—'), 'finance', 'value', 'grp=summary&label=' + key);
-  const left = node('div');
-  const big = node('div', 'fin-big'); big.append(cell('total')); big.firstChild.className = 'money';
-  left.append(big, node('div', 'fin-cap', 'Cash and investments'));
-  if (S.gain) left.append(node('span', 'fin-pill money', '+' + money2(S.gain.v) + (S.gain_pct ? ' (' + S.gain_pct.v + '%)' : '') + ' on investments'));
-  const stats = node('div', 'fin-stats');
-  [['spending', 'Spending'], ['cashflow', 'Cash flow'], ['debt', 'Cards owed']].forEach(([k, lab]) => { const c = node('div', 'fin-stat'); c.append(node('span', null, lab), cell(k)); stats.append(c); });
-  left.append(stats);
-  const right = node('div');
-  const acc = node('ul', 'fin-acc');
-  d.data.filter((r) => r.grp === 'account').forEach((r) => { const li = node('li'); const n = node('div'); n.append(node('b', null, r.label), node('small', null, r.detail)); li.append(n, mark(node('span', 'v money', d3.format('$,.0f')(r.value)), 'finance', 'value', 'grp=account&label=' + encodeURIComponent(r.label))); acc.append(li); });
-  right.append(acc);
-  el.replaceChildren(left, right);
+  const S = {}; d.data.forEach((r) => { if (r.grp === 'summary') S[r.label] = r.value; });
+  const mv = (key, cls, txt) => mark(node('b', 'money' + (cls ? ' ' + cls : ''), txt ?? (S[key] != null ? money2(S[key]) : '—')), 'finance', 'value', 'grp=summary&label=' + key);
+  const sec = (title, right) => { const s = node('div', 'fin-sec'); const hh = node('div', 'fin-h'); hh.append(node('span', null, title)); if (right) hh.append(right); s.append(hh); return s; };
+  // portfolio
+  const port = sec('Portfolio, gain since bought', S.gain != null ? mv('gain', S.gain >= 0 ? 'pos' : 'neg', (S.gain >= 0 ? '+' : '−') + '$' + d3.format(',.0f')(Math.abs(S.gain)) + (S.gain_pct != null ? ' (' + S.gain_pct + '%)' : '')) : null);
+  const alloc = d.data.filter((r) => r.grp === 'alloc'); const at = d3.sum(alloc, (r) => r.value);
+  if (at > 0) { const bar = node('div', 'fin-bar priv-bar'); const leg = node('div', 'fin-leg');
+    alloc.forEach((r, i) => { const seg = node('i'); seg.style.flex = String(r.value); seg.style.background = ['#2F6FEB', '#E07A3F', '#4FB99F'][i % 3]; bar.append(seg); const l = node('span'); const dot = node('i'); dot.style.background = seg.style.background; l.append(dot, r.label + ' ' + d3.format('.0%')(r.value / at)); leg.append(l); });
+    port.append(bar, leg); }
+  const pos = window.HUB_HAS_POSITIONS ? dash.data("positions_today") : { status: "missing" };
+  if (pos.status === 'ok' && pos.data && pos.data.length) {
+    const ul = node('ul', 'fin-mv');
+    pos.data.slice(0, 3).forEach((r, i) => { const li = node('li'); const up = r.dollar_change >= 0;
+      li.append(mark(node('span', null, r.symbol), 'positions_today', 'symbol', 'symbol=' + encodeURIComponent(r.symbol)),
+        mark(node('span', 'money ' + (up ? 'up' : 'dn'), (up ? '+' : '−') + '$' + d3.format(',.0f')(Math.abs(r.dollar_change)) + ' (' + (up ? '+' : '') + d3.format('.1f')(r.percent_change) + '%)'), 'positions_today', 'dollar_change', 'symbol=' + encodeURIComponent(r.symbol)));
+      ul.append(li); });
+    const hh = node('div', 'fin-h'); hh.append(node('span', null, 'Biggest moves today')); port.append(hh, ul);
+  } else port.append(node('div', 'fin-wait', 'Biggest moves today will show here once your Schwab positions are added.'));
+  // cash flow
+  const flow = sec('Cash flow this month', mv('cashflow', S.cashflow < 0 ? 'neg' : 'pos'));
+  const mx = Math.max(S.moneyin || 0, S.moneyout || 0) || 1; const fl = node('div', 'fin-flow');
+  [['In', 'moneyin', '#1F9D55'], ['Out', 'moneyout', '#D93A2E']].forEach(([lab, k, c]) => { const bar = node('i', 'priv-bar'); bar.style.width = (100 * (S[k] || 0) / mx) + '%'; bar.style.background = c; const wrap = node('span'); wrap.append(bar); fl.append(node('span', null, lab), wrap, mark(node('span', 'v money', S[k] != null ? money2(S[k]) : '—'), 'finance', 'value', 'grp=summary&label=' + k)); });
+  flow.append(fl);
+  // spending split + cards owed
+  const spend = sec('Spending this month', mv('spending'));
+  const cats = d.data.filter((r) => r.grp === 'category'); const tot = d3.sum(cats, (r) => r.value);
+  if (tot > 0) { const bar = node('div', 'fin-bar priv-bar'); const leg = node('div', 'fin-leg');
+    cats.forEach((r, i) => { const seg = node('i'); seg.style.flex = String(r.value); seg.style.background = FINC[i % FINC.length]; bar.append(seg); const l = node('span'); const dot = node('i'); dot.style.background = FINC[i % FINC.length]; l.append(dot, r.label + ' ', mark(node('span', 'money', money2(r.value)), 'finance', 'value', 'grp=category&label=' + encodeURIComponent(r.label))); leg.append(l); });
+    spend.append(bar, leg); }
+  const owed = sec('Cards owed', mv('debt'));
+  el.replaceChildren(port, flow, spend, owed);
 });
 
 // to-do
